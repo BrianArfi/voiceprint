@@ -97,8 +97,8 @@ def main():
                         jsonl, '--exclude-scan', drafts, '--out',
                         os.path.join(tmp, 'corpus_nogrep.json')],
                        capture_output=True, text=True, env=no_grep)
-    check('a missing grep stops ingest, not a silent empty scan',
-          r.returncode != 0 and 'grep not found' in r.stderr, r.stderr)
+    with_path = json.load(open(os.path.join(tmp, 'corpus_nogrep.json'), encoding='utf-8')) if r.returncode == 0 else {}
+    check('the scan needs no grep on the computer', r.returncode == 0 and 'grep' not in r.stderr and bool(with_path), r.stderr)
 
     print('analyze')
     r = run('analyze', corpus, '--out', profile)

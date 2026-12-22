@@ -23,6 +23,7 @@ MAX_OWN, MAX_PIECES = 3000, 1500
 MIN_HISTORY = 200                       # assistant pieces before their history is a contrast of its own
 RIDGE, STEPS = 1.0, 7
 OWN_AT, ASSISTANT_AT = 80.0, 10.0       # where the two medians land
+FAIL_AT, NOTE_AT = 55, 70          # the highest a score can be and still fail, or get a note
 CONTRAST_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'contrast')
 WORDS = re.compile(r'\w+|[^\w\s]')
 SENT = re.compile(r'(?<=[.!?])\s+|\n+')
@@ -241,10 +242,11 @@ def score(model, text):
 
 
 def verdict(model, text, value):
-    """'fail' below their own 5th percentile, 'note' below the 20th, else None."""
-    if value < model['p5']:
+    """'fail' below their own 5th percentile, 'note' below the 20th, else None. Somebody who always writes
+    the same way has a 5th percentile near their middle; above FAIL_AT a text is still closer to them."""
+    if value < min(model['p5'], FAIL_AT):
         return 'fail'
-    return 'note' if value < model['p20'] else None
+    return 'note' if value < min(model['p20'], NOTE_AT) else None
 
 
 def odd_words(model, text, known, top=3):
