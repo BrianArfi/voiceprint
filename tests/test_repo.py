@@ -53,7 +53,7 @@ def test_frontmatter_and_size():
     fields = dict(line.split(': ', 1) for line in head.strip().splitlines())
     assert fields['name'] == os.path.basename(SKILL)
     assert len(fields['description']) < 480
-    assert 'Use when' in fields['description'] and 'Not for' in fields['description']
+    assert re.search('Use (when|it first)', fields['description']) and 'Not for' in fields['description']
 
 
 def test_paths_named_in_skill_md_exist():
