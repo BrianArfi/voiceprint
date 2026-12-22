@@ -21,7 +21,9 @@ HEAD = 4096
 LIMIT_MINE = 3000
 LIMIT_OTHER = 5000
 LIMIT_SECONDS = 15.0
-SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.venv'}
+ENOUGH, LIMIT_SLOW = 300, 60.0          # huge files or a busy disk: more time while there are fewer of your messages
+# The last two sit inside a Claude Code project folder and hold what tools and helper agents wrote.
+SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.venv', 'tool-results', 'subagents'}
 AGENT_SOURCES = ('claude-code', 'codex')
 
 
@@ -178,10 +180,13 @@ def _blocks(content, kinds=('text',)):
 class _Budget:
     def __init__(self):
         self.mine = self.other = 0
-        self.end = time.monotonic() + LIMIT_SECONDS
+        self.start = time.monotonic()
+
+    def late(self):
+        return time.monotonic() - self.start > (LIMIT_SECONDS if self.mine >= ENOUGH else LIMIT_SLOW)
 
     def full(self):
-        return self.mine >= LIMIT_MINE or time.monotonic() > self.end
+        return self.mine >= LIMIT_MINE or self.late()
 
     def take(self, r, out):
         if r['mine']:
@@ -217,6 +222,28 @@ def in_temp(cwd):
     return path == here or path.startswith(here + '/') or bool(TEMP_DIRS.search(path))
 
 
+# Apps built on an agent put text of their own into the prompt: a [some-tag] ... [/some-tag] block, a handoff that
+# opens with [some-tag v1 ...] and ends at a "new message" heading, "[some-tag 2/3] go on", a [session-note] at the end.
+APP_END = re.compile(r'\[/([a-z]+(?:-[a-z]+)+)\]')
+APP_NOTE = re.compile(r'^\[(?:session-note\] from |[a-z]+(?:-[a-z]+)+ (?:v\d|\d+/\d)[^\]\n]*\](?:\s|$))', re.M)
+NEW_MESSAGE = re.compile(r'^(?:#+ +)?(?:my )?new message:?[ \t]*$', re.M | re.I)
+
+
+def typed(text):
+    """The part of a prompt that the person typed, or '' when an app wrote all of it."""
+    left = text.strip()
+    tags = list(dict.fromkeys(APP_END.findall(left)))
+    for tag in tags:
+        left = re.sub(r'(?ms)^\[%s(?![\w-])[^\]\n]*\].*?\[/%s\]' % (tag, tag), '', left).strip()
+    if APP_NOTE.match(left):
+        parts = NEW_MESSAGE.split(left)
+        left = parts[-1] if len(parts) > 1 else ''
+    elif tags and NEW_MESSAGE.match(left):
+        left = NEW_MESSAGE.sub('', left, count=1)
+    note = APP_NOTE.search(left)
+    return (left[:note.start()] if note else left).strip()
+
+
 def read_claude_code(items, me):
     """Rows of real chats. Rows of sessions a script started carry 'auto', and cost no budget."""
     out, budget, scripted = [], _Budget(), 0
@@ -226,7 +253,7 @@ def read_claude_code(items, me):
         chat, found, entry, cwd = it.stem(), [], '', ''
         with it.open() as f:
             for n, raw in enumerate(f):
-                if n % 500 == 499 and time.monotonic() > budget.end:
+                if n % 500 == 499 and budget.late():
                     break
                 # Files are huge: look at the bytes before parsing the line.
                 if b'"type":"user"' in raw or b'"type": "user"' in raw:
@@ -250,10 +277,10 @@ def read_claude_code(items, me):
                 if isinstance(content, list) and any(
                         isinstance(b, dict) and b.get('type') == 'tool_result' for b in content):
                     continue
-                text = _blocks(content).strip()
+                mine = o['type'] == 'user'
+                text = typed(_blocks(content)) if mine else _blocks(content).strip()
                 if not text:
                     continue
-                mine = o['type'] == 'user'
                 found.append(row(text, epoch(o.get('timestamp')), 'claude-code', chat,
                                  'me' if mine else 'assistant', mine))
         # Apps built on Claude Code are 'sdk' too: only a session with one prompt is a script.
@@ -293,6 +320,7 @@ def read_codex(items, me):
                     (responses if p['role'] == 'user' else assistant).append((text, ts))
         # The same prompt is often logged both ways: use one of them.
         for text, ts in events or responses:
+            text = typed(text)
             if text:
                 budget.take(row(text, ts, 'codex', chat, 'me', True), out)
         for text, ts in assistant:

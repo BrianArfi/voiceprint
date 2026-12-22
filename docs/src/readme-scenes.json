@@ -14,7 +14,7 @@
      "read 124 sent messages",
      "half are under 49 characters",
      "no greeting, no sign-off, small first letter",
-     "check --fix: score 27 to 73"
+     "check --fix: score 19 to 69"
     ],
     "result": {
      "title": "The draft, in Nia's voice",
@@ -29,7 +29,7 @@
    "name": "demo",
    "template": "terminal",
    "gif": "../demo.gif",
-   "alt": "A terminal runs voiceprint.py demo. The assistant draft with a greeting and a sign-off scores 27 out of 100 and gets a list of lines to fix. After check --fix it is one short lowercase line that scores 73.",
+   "alt": "A terminal runs voiceprint.py demo. The assistant draft with a greeting and a sign-off scores 19 out of 100 and gets a list of lines to fix. After check --fix it is one short lowercase line that scores 69.",
    "data": {
     "title": "Real output of demo, shortened",
     "app": "terminal",
@@ -44,7 +44,7 @@
       "out": ""
      },
      {
-      "out": "ASSISTANT DRAFT, score 27"
+      "out": "ASSISTANT DRAFT, score 19"
      },
      {
       "out": "Hi there,"
@@ -77,7 +77,7 @@
       "out": "CHECK"
      },
      {
-      "out": "FIX  score 27/100 (their own messages land near 80)"
+      "out": "FIX  score 19/100 (their own messages land near 80)"
      },
      {
       "out": "line 1: delete \"Hi there,\": no greeting (they do it in 0 of 124 messages)"
@@ -95,7 +95,7 @@
       "out": ""
      },
      {
-      "out": "AFTER check --fix, score 73"
+      "out": "AFTER check --fix, score 69"
      },
      {
       "out": "the export slips to tomorrow morning, sorry, that one is on me"

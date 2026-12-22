@@ -10,7 +10,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ## [2.0.0] - 2026-12-22
 
 ### Added
-- `quick`: reads, cleans, measures and saves a profile in one step, then prints a short voice card. It reads Claude Code and Codex history, chat exports, mail, git commits and your own files.
+- `quick`: reads, cleans, measures and saves a profile in one step, then prints a short voice card. It reads Claude Code and Codex history (without the text that apps put into a prompt), chat exports, mail, git commits and your own files.
 - `brief "SUBJECT"`: the card, the length limit and the closest real messages for one message.
 - A score that compares a draft with this person's messages. It is not an AI detector.
 - `check --fix`, `--diff`, `--jsonl`, `--channel`, `--max-chars` and `--json`.

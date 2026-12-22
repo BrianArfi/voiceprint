@@ -27,7 +27,7 @@ In an export with several people, the tool picks the one sender who is in every 
 
 ## Limits
 
-Claude Code and Codex: the newest files first, at most 3,000 of your messages, 15 seconds each. Prompts typed by scripts are set aside (`--keep-automated` keeps them).
+Claude Code and Codex: the newest files first, at most 3,000 of your messages, 15 seconds each (up to 60 while fewer than 300 of your messages are found). Text that an app put into a prompt is cut off: `[some-tag] ... [/some-tag]` blocks, handoffs, notes from other chats. Prompts typed by scripts are set aside (`--keep-automated` keeps them).
 
 The live Slack search is the only network call. It asks `slack.com` for your own messages (`from:<@you>`), at most 15 pages of 100.
 

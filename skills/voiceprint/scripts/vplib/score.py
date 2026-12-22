@@ -1,10 +1,11 @@
 # python-ok: public skill, runs on strangers' machines with no build step; plugin directories reject binaries
 """The style score: how sure are we that this person wrote a text (0 to 100).
 
-One model per contrast: the shipped assistant messages always, and the person's own assistant
-history when there is enough of it. The score is the lower of the two. A model is one logistic
-line over the average log ratio of word unigrams and character 2 to 4-grams (add-0.3 smoothing,
-cross-fitted in 5 folds) plus 15 habits of how a text is put together. No random numbers.
+One model per contrast: the shipped assistant messages always, in the person's own mix of
+languages, and their own assistant history when there is enough of it. The score is the lower of
+the two. A model is one logistic line over the average log ratio of word unigrams and character 2
+to 4-grams (add-0.3 smoothing, cross-fitted in 5 folds) plus 15 habits of how a text is put
+together. No random numbers.
 """
 import json
 import math
@@ -21,6 +22,7 @@ SMOOTH = 0.3
 FOLDS = 5
 MAX_OWN, MAX_PIECES = 3000, 1500
 MIN_HISTORY = 200                       # assistant pieces before their history is a contrast of its own
+FEW = 20                                # shipped pieces of a language the person hardly writes
 RIDGE, STEPS = 1.0, 7
 OWN_AT, ASSISTANT_AT = 80.0, 10.0       # where the two medians land
 FAIL_AT, NOTE_AT = 55, 70          # the highest a score can be and still fail, or get a note
@@ -32,14 +34,22 @@ MARKUP = re.compile(r'[*_`#]|^\s*[-\u2022] ', re.M)
 DOUBLED = re.compile(r'\.\.|\?\?|!!')
 
 
-def shipped():
-    """The made-up assistant messages that ship with the skill, as rows."""
-    rows = []
+def shipped(own=()):
+    """The made-up assistant messages that ship with the skill, as rows. With the person's own texts: in their
+    own mix of the two languages. With all of both, the score learns "English is not them" for somebody who
+    writes Indonesian most days, and flags the English they do write."""
+    rows = {}
     for lang in ('en', 'id'):
         with open(os.path.join(CONTRAST_DIR, lang + '.jsonl'), encoding='utf-8') as f:
-            rows += [{'text': json.loads(line)['text'], 'ts': 0, 'channel': 'assistant', 'chat': lang,
-                      'who': 'assistant'} for line in f if line.strip()]
-    return rows
+            rows[lang] = [{'text': json.loads(line)['text'], 'ts': 0, 'channel': 'assistant', 'chat': lang,
+                           'who': 'assistant'} for line in f if line.strip()]
+    told = Counter(measure.language(t)[0] for t in own)
+    most = max(told[lang] for lang in rows)
+    if most:
+        for lang, part in rows.items():
+            n = min(len(part), max(FEW, len(part) * told[lang] // most))
+            rows[lang] = [part[i * len(part) // n] for i in range(n)]
+    return rows['en'] + rows['id']
 
 
 def grams(text):
@@ -202,7 +212,7 @@ def train(own_texts, history=()):
     lengths = sorted(len(t) for t in own)
     mine = _side(own)
     built = []
-    for name, texts, least in (('shipped', [r['text'] for r in shipped()], 1),
+    for name, texts, least in (('shipped', [r['text'] for r in shipped(own)], 1),
                                ('history', list(history), MIN_HISTORY)):
         if len(texts) < least:
             continue

@@ -2,7 +2,7 @@
 
 ## Cleaning
 
-Before counting, it sets aside: text that starts with `<`, code blocks, lines that are only a link, path or slash command, pasted blocks over 1,200 characters in chat sources, templates sent three times or more, anything that looks like a secret (the whole message is dropped), and long machine-looking messages from a person who almost never writes that way (`--keep-suspects` keeps them).
+Before counting, it sets aside: text that starts with `<`, code blocks, lines that are only a link, path or slash command, pasted blocks over 1,200 characters in chat sources, templates sent three times or more, text that an app put into a prompt (blocks like `[some-tag] ... [/some-tag]`, handoffs, notes from other chats), anything that looks like a secret (the whole message is dropped), and long machine-looking messages from a person who almost never writes that way (`--keep-suspects` keeps them).
 
 ## The card
 
@@ -14,7 +14,7 @@ Two kinds of remark. A sure one fails the draft (for example a habit they have i
 
 ## The score
 
-A small logistic model per contrast, over word choice and 15 writing habits. It learns the person's messages against made-up assistant text that ships with the skill (English and Indonesian), and also against the assistant's own replies when the source has them. The lower score wins. It is out of 100 and only means "close to this person's messages" or "not". Very short text gets no score. In another main language with no assistant replies in the source there is no score, and the other checks still run.
+A small logistic model per contrast, over word choice and 15 writing habits. It learns the person's messages against made-up assistant text that ships with the skill (English and Indonesian, in the mix this person writes, so that a language they seldom use is not taken for an assistant), and also against the assistant's own replies when the source has them. The lower score wins. It is out of 100 and only means "close to this person's messages" or "not". Very short text gets no score. In another main language with no assistant replies in the source there is no score, and the other checks still run.
 
 It is not an AI detector. A person can write stiffly, and a model can imitate someone well.
 

@@ -59,7 +59,7 @@ The end of what `demo` prints:
 
 ```text
 CHECK
-FIX  score 27/100 (their own messages land near 80)
+FIX  score 19/100 (their own messages land near 80)
 line 1: delete "Hi there,": no greeting (they do it in 0 of 124 messages)
 line 7: delete "Best regards": no sign-off (they do it in 0 of 124 messages)
 line 3: (maybe) delete "I hope this email finds you well.": assistant opener, not theirs
@@ -67,11 +67,11 @@ line 5: (maybe) delete "Please let me know if you have any questions.": assistan
 line 5: (maybe) words they do not use: "know", "hope", "there"
 line 3: replace the dash with a comma or full stop (they do it in 0 of 124 messages)
 
-AFTER check --fix, score 73
+AFTER check --fix, score 69
 the export slips to tomorrow morning, sorry, that one is on me
 ```
 
-The Indonesian writer, Dimas, goes from 17 to 86: `laporannya mundur ke besok pagi, maaf ya, salahku`.
+The Indonesian writer, Dimas, goes from 13 to 86: `laporannya mundur ke besok pagi, maaf ya, salahku`.
 
 Then your own:
 
@@ -103,7 +103,7 @@ python skills/voiceprint/scripts/voiceprint.py check draft.txt --fix
 
 Where to get an export from each app: [sources](skills/voiceprint/references/sources.md). Every flag: [commands](skills/voiceprint/references/commands.md).
 
-![A terminal runs voiceprint.py demo. The assistant draft with a greeting and a sign-off scores 27 out of 100 and gets a list of lines to fix. After check --fix it is one short lowercase line that scores 73.](docs/demo.gif)
+![A terminal runs voiceprint.py demo. The assistant draft with a greeting and a sign-off scores 19 out of 100 and gets a list of lines to fix. After check --fix it is one short lowercase line that scores 69.](docs/demo.gif)
 
 <sub>Real output of `demo`, shortened.</sub>
 
@@ -119,15 +119,19 @@ What an agent reads before it writes one message, in estimated tokens (character
 
 Repeat it with `python tests/bench_tokens.py`. On a real profile of 963 messages the brief is about 460 tokens; `quick` took 3.7 s, `check` 0.2 s and `brief` 0.24 s.
 
-The score, tested on one real person who writes mostly casual Indonesian. It learned from the older 70% of 1,368 typed messages and was tested on the newer 405 (22 December 2026):
+The score, tested on one real person who writes mostly casual Indonesian. It learned from the older 70% of 1,660 typed messages and was tested on the newer 492 (23 December 2026):
 
 | Text | Flagged, with the shipped comparison text | Flagged, with their own assistant history added |
 | :-- | --: | --: |
-| Their own new messages (lower is better) | 5% | 7% |
-| Assistant text from their own history, 600 pieces | 96% | 100% |
-| AI drafts it never saw, 200 | 200 of 200 | 200 of 200 |
+| Their own new messages (lower is better) | 5 of 492 (1.0%) | 6 of 492 (1.2%) |
+| Assistant text from their own history | 595 of 600 (99.2%) | 599 of 600 (99.8%) |
+| AI drafts it never saw | 200 of 200 | 200 of 200 |
 
-This is one person, and the AI drafts were made for this test. Their messages are private, so you cannot repeat this table. With five made-up writers in the tests, none of their own new messages is flagged and 100% of the AI drafts are. You can repeat that part: `python -m pytest -q tests/test_writers.py`.
+Cut at five other dates, 0.9% to 2.5% of their own messages are flagged.
+
+This is one person, the AI drafts were made for this test, and one setting was chosen on these same messages, so expect a few more false alarms on yours. Their messages are private, so you cannot repeat this table. With five made-up writers in the tests, none of their own new messages is flagged and 100% of the AI drafts are. You can repeat that part: `python -m pytest -q tests/test_writers.py`.
+
+A weak spot: a language you hardly ever write. A made-up writer with 380 Indonesian messages and 24 English ones got 6 of 24 new English messages flagged.
 
 ## How it works
 

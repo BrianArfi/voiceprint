@@ -49,7 +49,7 @@ This one: keep it under 95 characters (3 in 4 of theirs are).
 `check` prints `PASS` or `FIX`, a score and one line per problem:
 
 ```text
-FIX  score 27/100 (their own messages land near 80)
+FIX  score 19/100 (their own messages land near 80)
 line 1: delete "Hi there,": no greeting (they do it in 0 of 124 messages)
 ```
 

@@ -2,6 +2,7 @@
 import os
 import subprocess
 import tempfile
+import time
 import zipfile
 
 import pytest
@@ -197,3 +198,71 @@ def test_quick_sets_script_prompts_aside(tmp_path):
     kept = run(*(args + ('--keep-automated', '--as', 'all')))
     assert '7 messages of yours' in kept.stdout and 'from scripts' not in kept.stdout
 
+
+APP_PROMPTS = [
+    # a block before what was typed, two blocks and a label, a block after it
+    ('[team-context v1 id=7]\nThe app wrote this.\n[/team-context]\n\nis the menu live yet', 'is the menu live yet'),
+    ('[team-context]\na\n[/team-context]\n[past-chat]\nb\n[/past-chat]\nNew message:\nship it then ya',
+     'ship it then ya'),
+    ('move the button\n\n[open-tasks]\n1. something\n[/open-tasks]', 'move the button'),
+    # a handoff has no closing tag: only what follows the last label was typed
+    ('[chat-handoff v1 part=2]\nNew message:\nan old one\n\n## My new message\n\nkeep the old footer ya',
+     'keep the old footer ya'),
+    # a note from another chat after the message
+    ('the form is too long\n[session-note] from "Menu work"\nThe app wrote this too.', 'the form is too long'),
+    # the app wrote all of it
+    ('[auto-continue 2/3] Go on with the plan.', ''),
+    ('[chat-handoff v1 part=2]\nThe summary.', ''),
+    ('[team-context]\nThe app wrote this.\n[/team-context]', ''),
+    # a person typed all of it
+    ('[draft] send this to Dana', '[draft] send this to Dana'),
+    ('[in-progress] the menu\n[follow-up with Dana] the footer',
+     '[in-progress] the menu\n[follow-up with Dana] the footer'),
+    ('[sub-task 1] the menu\n[sub-task 2] the footer', '[sub-task 1] the menu\n[sub-task 2] the footer'),
+    ('[ ] fix the menu\n[x] fix the footer', '[ ] fix the menu\n[x] fix the footer'),
+    ('[the-plan](https://example.test) is out', '[the-plan](https://example.test) is out'),
+    ('what does [session-note] from mean', 'what does [session-note] from mean'),
+    ('New message:\nwhere do I type it', 'New message:\nwhere do I type it'),
+]
+
+
+def test_what_an_app_puts_around_a_prompt_is_not_typed():
+    for prompt, own in APP_PROMPTS:
+        assert sources.typed(prompt) == own, prompt
+    log = 'why is this slow\n' + '[vite-plugin] transformed a file\n' * 20000 + '[/usr/bin]'
+    start = time.monotonic()
+    assert sources.typed(log) == log and time.monotonic() - start < 5
+
+
+def test_app_text_stays_out_of_both_agent_histories(tmp_path):
+    prompts = [p for p, _ in APP_PROMPTS]
+    want = [own for _, own in APP_PROMPTS if own]
+    rows = [fx.claude_line('user', p) for p in prompts]
+    fx.put(tmp_path, 'claude/s1.jsonl', fx.jl(rows + [fx.claude_line('assistant', [
+        {'type': 'text', 'text': '[build-log] is the tag an assistant may use.'}])]))
+    kinds, mine, other = read(tmp_path / 'claude')
+    assert (kinds, mine) == (['claude-code'], want)
+    assert other == ['[build-log] is the tag an assistant may use.']
+    fx.put(tmp_path, 'codex/rollout-1.jsonl', fx.jl([{'type': 'session_meta', 'payload': {'id': 'x'}}] + [
+        {'type': 'event_msg', 'payload': {'type': 'user_message', 'message': p}} for p in prompts]))
+    assert read(tmp_path / 'codex')[:2] == (['codex'], want)
+
+
+def test_files_that_tools_and_helpers_left_in_a_project_are_not_read(tmp_path):
+    fx.claude_code(tmp_path)
+    fx.whatsapp(tmp_path, 'demo-project/s1/tool-results/toolu_1.txt')
+    fx.put(tmp_path, 'demo-project/s1/subagents/agent-1.jsonl', fx.jl([
+        fx.claude_line('user', 'Read these ten files and list the titles.')]))
+    kinds, mine, _ = read(tmp_path)
+    assert (kinds, mine) == (['claude-code'], ['can you fix the header ya', 'and the footer too'])
+
+
+def test_a_slow_disk_gets_more_time_until_there_is_enough(tmp_path, monkeypatch):
+    for i in range(4):
+        session(tmp_path, 'chat-%d' % i, ['first of %d ya' % i, 'second of %d ya' % i])
+    monkeypatch.setattr(sources, 'LIMIT_SECONDS', -1.0)
+    assert len(read(tmp_path)[1]) == 8
+    monkeypatch.setattr(sources, 'ENOUGH', 3)
+    assert len(read(tmp_path)[1]) == 4
+    monkeypatch.setattr(sources, 'LIMIT_SLOW', -1.0)
+    assert read(tmp_path)[1] == []
