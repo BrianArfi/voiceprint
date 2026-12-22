@@ -1,138 +1,85 @@
 ---
 name: voiceprint
-description: Measure how a person actually writes from their own sent messages, turn it into a voice model an agent can follow, and hold every draft to it before it is sent. Use when an assistant's drafts sound like an assistant, when setting up "write as me" for Slack, WhatsApp, or email, or when an existing voice file describes a voice the person does not have.
+description: Measures how one person really writes from messages they already sent, gives you a short card to follow, and checks each draft against it. Use when asked to "write like me", "sound like me", "this sounds like AI", "tulis pakai gaya gue", or to set up drafting in someone's name for chat or email. Not for detecting AI text, judging other people's writing, or copying the voice of someone who did not agree.
 ---
 
 # voiceprint
 
-`SKILL_DIR` is the folder that holds this SKILL.md.
+Measure the writer, do not guess. `SKILL_DIR` is the folder that holds this SKILL.md. Python 3.9+, no model is called.
 
-Most "write in my voice" instructions are written from memory, and memory is wrong. Ask
-anyone how they write and they describe how they think they write: full sentences, polite,
-organised. Then you read 1,500 of their actual messages and the median is 61 characters,
-37% have no capital letter anywhere, and a third end in a question.
+## Fast path
 
-So do not describe the voice. **Measure it.**
-
-This skill pulls a person's own sent messages, removes the ones an AI wrote for them,
-measures what is left, and writes two files: `voice.md` for a human or an agent to read,
-and `voice_prompt.txt` to paste into a drafting prompt. Then it holds drafts to that
-profile before they go out.
-
-Standard library Python, no dependencies, no network except the optional Slack pull.
-
-## When to use it
-
-- Setting up drafting-as-a-person for the first time, on any channel.
-- An agent's drafts keep reading as corporate when the person is not.
-- A hand-written voice file exists and nobody knows if it is true.
-- Re-measuring after a few months, because the voice moves.
-
-## The four steps
-
-### 1. Ingest
-
-Pull the person's own sent messages. Five sources:
+1. Once per person. Ask before reading private messages from a new place.
 
 ```bash
-# Live Slack, needs a user token (xoxp-), not a bot token
-export SLACK_USER_TOKEN=xoxp-...
-python3 SKILL_DIR/scripts/voiceprint.py ingest --source slack --out corpus.json
-
-# An unzipped Slack workspace export
-python3 SKILL_DIR/scripts/voiceprint.py ingest --source slack-export --path ./export \
-    --me-name "sam" --out corpus.json
-
-# A WhatsApp chat export (.txt), or a directory of them
-python3 SKILL_DIR/scripts/voiceprint.py ingest --source whatsapp --path ./chats \
-    --me-name "Sam" --out corpus.json
-
-# Anything else you can dump
-python3 SKILL_DIR/scripts/voiceprint.py ingest --source jsonl --path sent.jsonl --out corpus.json
-python3 SKILL_DIR/scripts/voiceprint.py ingest --source text --path sent.txt --out corpus.json
+python SKILL_DIR/scripts/voiceprint.py quick            # prompts typed to Claude Code or Codex
+python SKILL_DIR/scripts/voiceprint.py quick PATH       # an export: file, folder, zip, git repo
 ```
 
-**Filter out the messages an AI wrote for them.** This is the step everyone skips, and
-skipping it is fatal: an assistant that has been drafting for six months will measure its
-own output and conclude the person writes like an assistant. Drafts almost always still
-exist as text in the repo or folder they were drafted in, so point at it:
+No PATH reads only Claude Code and Codex history. Messages to people are a better source: give a PATH when there is one. If it lists senders and exits 2, ask which one is the user and run the command it prints.
+
+2. For each message, do this in one go:
 
 ```bash
-python3 SKILL_DIR/scripts/voiceprint.py ingest --source slack --exclude-scan ./journal ./docs \
-    --out corpus.json
+python SKILL_DIR/scripts/voiceprint.py brief "what the message says"
 ```
 
-Each message's first nine words are searched for in those paths. A hit means they did not
-type it, and it is dropped before anything is measured.
-
-### 2. Analyze
+Write the draft to `draft.txt` from the brief: copy the voice of its real messages, not their facts. Then:
 
 ```bash
-python3 SKILL_DIR/scripts/voiceprint.py analyze corpus.json --out profile.json
+python SKILL_DIR/scripts/voiceprint.py check draft.txt --fix
 ```
 
-Produces length distribution, seventeen structural habits as a percentage of messages,
-sentence-ending words ranked by **lift** (how much more often a word ends a sentence than
-its general use predicts, which is what separates a tic from a noun), openers, repeated
-phrases, and an evenly spread sample of real messages in three length bands.
+`--fix` prints the fixed draft on stdout (the file is not changed) and the verdict on stderr. If it still says `FIX`, rewrite the named lines and check once more. A line marked `(maybe)` is a hint: it does not fail the draft, change it only if you agree.
 
-It also splits the corpus in half by time and compares. If the recent half is much longer
-than the older half, that is usually AI-drafted messages the scan missed, and it says so.
+Exit codes: 0 done or pass, 1 error or the draft needs a fix, 2 more is needed (no profile, under 30 messages, which sender, nothing to check).
 
-### 3. Render
+## What you get
 
-```bash
-python3 SKILL_DIR/scripts/voiceprint.py render profile.json --out-dir ./voice --name "Sam"
+`brief` prints a short card, this message's length limit and the closest real messages:
+
+```text
+Length: half are under 49 characters, 3 in 4 under 95.
+Always: start with a small letter (100%), no full stop at the end (100%).
+Never or almost never: bullet lists, bold, headings, em-dash, emoji, a greeting first, a sign-off.
+This one: keep it under 95 characters (3 in 4 of theirs are).
+- ok so the export is fixed, give it a poke when you can
 ```
 
-Writes `voice/voice.md` and `voice/voice_prompt.txt`.
+`check` prints `PASS` or `FIX`, a score and one line per problem:
 
-**One section is deliberately left blank.** The numbers are measured; the rules are not.
-A frequency table cannot see how someone softens an ask, how they apologise, when they
-switch language, or what warmth looks like with which person. Read the samples in
-`voice.md` and write the Rules section by hand, or have an agent write it from the
-samples. That is the part worth an hour of a person's attention, and the tables above it
-are what make the hour productive.
-
-Never hand-edit the numbers. The next render overwrites them.
-
-### 4. Check
-
-```bash
-python3 SKILL_DIR/scripts/voiceprint.py check --profile profile.json --file draft.md
+```text
+FIX  score 27/100 (their own messages land near 80)
+line 1: delete "Hi there,": no greeting (they do it in 0 of 124 messages)
 ```
 
-Exit 1 with a numbered failure list, exit 0 on pass. Three kinds of failure:
+The score compares with THIS person's messages. It is not an AI detector.
 
-- **Over length.** Past the 75th percentile of what they actually send.
-- **A habit they do not have.** A table, a heading, bold, a bulleted list, an em-dash:
-  anything the profile shows at or under 2% of messages.
-- **Assistant filler.** "I wanted to reach out", "kindly", "circling back", a sign-off.
-  This is the one fixed list in the skill, and it is fixed because no corpus will ever
-  justify these.
+## Other jobs
 
-It also emits `note` lines for habits the person has and the draft dropped, such as no
-question mark from someone whose messages are a third questions.
+| Job | Command (after `voiceprint.py`) |
+| :-- | :-- |
+| See it work, no data | `demo` or `demo --lang id` |
+| Add another source | `learn PATH` |
+| Check several drafts, one per line | `check drafts.txt --jsonl` |
+| Print the card again, or for another tool | `card`, `card --for agents` (also `chatgpt`, `gemini`, `cursor`) |
+| Add a rule the person states | `rules add "never use emoji"` |
+| Write rules from their messages | `rules --kit` |
+| A second voice | add `--as NAME` to `quick` and later commands |
+| Delete a profile | `forget me --yes` (only when asked) |
 
-Wire it into a pre-send hook so it runs on the way out, not after.
+## Never break
 
-## What it will not do
+- Never build or use a voice of somebody who did not agree to it.
+- Never use the score to judge another person's text.
+- A pass is not permission to send. Sending needs the person's own yes.
+- Never add typos, facts or promises to sound more like them.
+- The profile holds private messages. Do not open, copy or commit its files; use the commands.
+- `--raw` turns masking off: only when the person asks.
+- Do not pass drafts an AI wrote as the person's messages. Set them aside with `quick PATH --exclude-scan DRAFT_FOLDER`.
 
-- **Forge typos.** It reports the rate. Introducing them on purpose is forgery, not voice.
-- **Decide what to say.** It governs how a message sounds, never whether it should be sent.
-- **Override a send gate.** Approval steps, confidentiality, house style: all still win.
-- **Work on 50 messages.** Under 200 the percentages are noise and it says so. Around
-  1,000 is where the tables get sharp.
+## Read only when needed
 
-## Privacy
-
-The corpus is someone's private messages. It stays local, it is never sent to a model, and
-only the rendered `voice.md` and `voice_prompt.txt` are meant to travel. Add `corpus.json`
-and `profile.json` to `.gitignore` unless the repo is private. `voice.md` quotes real
-messages in its samples, so read the samples before sharing that file too.
-
-## Test
-
-```bash
-python3 tests/test_voiceprint.py
-```
+- [references/sources.md](references/sources.md): read only when you need to get an export out of an app.
+- [references/commands.md](references/commands.md): read only for a flag not shown here, or a 1.0 command.
+- [references/method.md](references/method.md): read only when asked how a number or the score is made.
