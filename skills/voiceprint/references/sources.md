@@ -31,4 +31,4 @@ Claude Code and Codex: the newest files first, at most 3,000 of your messages, 1
 
 The live Slack search is the only network call. It asks `slack.com` for your own messages (`from:<@you>`), at most 15 pages of 100.
 
-`--exclude-scan DIR` drops messages whose first words are found in a file under `DIR` (drafts an AI wrote for you). It needs `grep` on the PATH (on Windows: Git Bash).
+`--exclude-scan DIR` drops messages whose first words are found in a file under `DIR` (drafts an AI wrote for you).
