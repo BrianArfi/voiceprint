@@ -116,7 +116,7 @@ def test_demo_is_quick_and_honest(capsys):
         data = json.loads(text)
         print('demo %s %.1f s' % (lang, time.time() - start))
         assert code == 0 and time.time() - start < 30          # about 1 s on an idle computer
-        assert data['after']['score'] > data['before']['score']
+        assert data['before']['score'] < 40 and data['after']['score'] >= 60 and data['after']['verdict'] != 'fix'
     assert len(extra.QUESTIONS) == 8
 
 

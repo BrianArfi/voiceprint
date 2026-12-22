@@ -18,7 +18,12 @@ SURE, SURE_FROM = 1.0, 60     # 'fail' on a habit: at most 1 in 100 of this many
 DECOR = ('\U0001F60A\U0001F642\U0001F600\U0001F603\U0001F604\U0001F601\U0001F609\U0001F389\U0001F680\u2728'
          '\U0001F64F\U0001F525\U0001F4AA\U0001F31F')
 HARMLESS = frozenset('at all well this email message finds you today and the your day weekend week great a an '
-                     'doing soon back from me us too here there ahead rest of nice good one in good health'.split())
+                     'doing soon back from me us too here there ahead rest of nice good one in good health '
+                     'saya kami jika bila apabila kalau ada pertanyaan kendala lebih lanjut lainnya lain hal yang perlu '
+                     'dibantu anda bapak ibu dalam keadaan baik sehat selalu nya kapan saja melalui pesan ini dan'.split())
+# after a greeting these are not a person's name
+ANYONE = frozenset('there all team everyone guys folks tim semua semuanya teman-teman teman rekan-rekan rekan '
+                   'kak bapak ibu bapak/ibu'.split())
 NEG = re.compile(r"(?i)\b(no|never|not|don'?t|do not|avoid|without|jangan|tanpa|gak|nggak)\b")
 TOPICS = (('emoji', r'emoji'), ('lower', r'small letters?|lower ?case|huruf kecil'),
           ('capital', r'capital|upper ?case|huruf besar|kapital'), ('em_dash', r'dash'),
@@ -102,6 +107,13 @@ class Voice(object):
             return 'fail'
         sure = self.n >= SURE_FROM and self.pct(key or topic) <= SURE
         return 'fail' if sure else 'note'
+
+    def common_word(self, word):
+        """An everyday word, so a capital on it is not part of a name. Indonesian endings do not count."""
+        word = word.lower()
+        stem = re.sub(r'(?<=\w{4})(?:nya|ku|mu)$', '', word)
+        return word not in self.names and (word in self.lower_words or stem in self.lower_words
+                                           or word in self.fillers.get('starters', []))
 
     def case(self):
         """('lower', 'capital' or None, why) for the first letter."""
@@ -225,8 +237,7 @@ def remarks(v, text, model=None):
     if case and m and not mask[start:m.start()].strip(' \n,.!:*#-'):
         word = m.group(0)
         if case == 'lower' and word[0].isupper() and word != 'I' and not word.isupper() \
-                and word.lower() not in v.names and (word.lower() in v.lower_words
-                                                     or word.lower() in v.fillers.get('starters', [])):
+                and v.common_word(word):
             add('mech', 4, m.start(), v.level('capital', 'starts_capital'),
                 'start "%s" with a small letter (%s)' % (word, why))
         elif case == 'capital' and word[0].islower() and (len(word) == 1 or word[1:].islower()):
@@ -320,7 +331,7 @@ def fix(v, text):
     if greet and v.never('greeting')[0]:
         said = mask[greet[0]:greet[1]]
         rest = said[measure.GREETING.match(said).end():].strip(' ,.!:').lower()
-        if rest in ('', 'there', 'all', 'team', 'everyone', 'guys'):
+        if not rest or rest in ANYONE or all(w in ANYONE for w in rest.split()):
             step('cut greeting', [cut_span(box[0], *greet)])
     mask = masked(box[0])
     sign = signoff_of(mask)
@@ -338,8 +349,7 @@ def fix(v, text):
     m = re.search(r'[^\W\d_]+', mask)
     if case and m and not mask[:m.start()].strip(' \n') and not greeting_of(mask):
         word, known = m.group(0), v.fillers.get('starters', [])
-        if case == 'lower' and word.istitle() and len(word) > 1 and word.lower() not in v.names \
-                and (word.lower() in v.lower_words or word.lower() in known):
+        if case == 'lower' and word.istitle() and len(word) > 1 and v.common_word(word):
             step('small first letter', [(m.start(), m.start() + 1, word[0].lower())])
         elif case == 'capital' and word.islower() and word in known:
             step('capital first letter', [(m.start(), m.start() + 1, word[0].upper())])
