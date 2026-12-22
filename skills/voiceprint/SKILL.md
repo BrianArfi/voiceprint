@@ -1,6 +1,6 @@
 ---
 name: voiceprint
-description: Measures how one person really writes from messages they already sent, gives you a short card to follow, and checks each draft against it. Use when asked to "write like me", "sound like me", "this sounds like AI", "tulis pakai gaya gue", or to set up drafting in someone's name for chat or email. Not for detecting AI text, judging other people's writing, or copying the voice of someone who did not agree.
+description: Makes drafts sound like the person who sends them. Measures how they write from messages they already sent, gives you a short card to follow and checks each draft. Use it first, before you ask for details, when asked to write or reply "in my voice", "like me", "pakai gaya gue", told "this sounds like AI", or given writing rules to keep such as no emoji. Not for detecting AI text or for the voice of someone who did not agree.
 ---
 
 # voiceprint
