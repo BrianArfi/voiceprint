@@ -160,7 +160,7 @@ def test_nothing_found(tmp_path):
         sources.read_path(str(tmp_path / 'a'))
 
 
-def session(folder, name, prompts, entry='cli', cwd='/home/sam/work'):
+def session(folder, name, prompts, entry='cli', cwd='/srv/sam/work'):
     rows = []
     for i, text in enumerate(prompts):
         head = {'sessionId': name, 'entrypoint': entry, 'cwd': cwd, 'timestamp': '2026-03-0%dT10:00:00Z' % (i + 1)}
@@ -185,7 +185,7 @@ def test_claude_code_marks_script_sessions(tmp_path):
     assert real == ['and the footer too ya', 'is the menu fixed yet', 'ok ship the menu then',
                     'please fix the header ya']
     assert sum(1 for r in rows if r['mine'] and r.get('auto')) == 3
-    assert sources.in_temp('D:\\people\\sam\\AppData\\Local\\Temp\\x') and not sources.in_temp('/home/sam/temp-app')
+    assert sources.in_temp('D:\\people\\sam\\AppData\\Local\\Temp\\x') and not sources.in_temp('/srv/sam/temp-app')
 
 
 def test_quick_sets_script_prompts_aside(tmp_path):
