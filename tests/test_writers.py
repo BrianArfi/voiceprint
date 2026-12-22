@@ -1,5 +1,7 @@
 # python-ok: public skill, runs on strangers' machines with no build step; plugin directories reject binaries
 """Five made-up writers. Each profile must put its own held-out texts above the others'."""
+import json
+import os
 import random
 
 from test_score_card import auc
@@ -108,3 +110,28 @@ def test_same_words_different_habits():
                     for n, other in texts.items() if n != name]
     print('same words: %.3f (lowest %.3f)' % (sum(results) / len(results), min(results)))
     assert sum(results) / len(results) > 0.9, results
+
+
+def test_flag_rates_on_unseen_drafts():
+    """Own held-out messages stay unflagged, AI drafts on other subjects do not."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'ai-drafts-test.json')
+    with open(path, encoding='utf-8') as f:
+        drafts = json.load(f)
+    for i, name in enumerate(WRITERS):
+        texts = write(name, 600, i)
+        model, off = score.train(texts[:420])
+        assert off is None, (name, off)
+
+        def flagged(items):
+            values = [(t, score.score(model, t)) for t in items]
+            values = [(t, v) for t, v in values if v is not None]
+            return 100.0 * sum(score.verdict(model, t, v) == 'fail' for t, v in values) / len(values)
+
+        own = flagged(texts[420:])
+        rates = {lang: flagged([d['text'] for d in drafts if d['lang'] == lang]) for lang in ('English', 'Indonesian')}
+        others = {other: flagged(write(other, 100, 50)) for other in WRITERS if other != name}
+        print('%-8s own flagged %.0f%%, AI drafts flagged en %.0f%% id %.0f%%, other writers %s' % (
+            name, own, rates['English'], rates['Indonesian'],
+            ' '.join('%s %.0f%%' % (k, v) for k, v in others.items())))
+        assert own <= 12, (name, own)
+        assert min(rates.values()) >= 85, (name, rates)

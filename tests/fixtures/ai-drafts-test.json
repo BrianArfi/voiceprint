@@ -1,0 +1,1202 @@
+[
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Laporan terlambat sampai besok, maaf ya."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Boleh minta tolong review slide saya?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Maaf, hari Jumat saya tidak bisa ikut meeting itu."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Terima kasih banyak atas perbaikannya yang cepat tadi!"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Versi terbaru yang paling baru yang mana, ya?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Tim, servernya sudah kembali normal."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Boleh minta nomor invoice-nya?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Saya setuju dengan opsi B."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Jangan lupa isi formulirnya ya, batas waktunya sudah dekat."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Bisa pindahkan call kita ke jam 3 sore?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Saya menemukan tombol di halaman login yang tidak berfungsi. Mohon dicek."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Bisa tolong buatkan teksnya lebih pendek?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Maaf, link yang saya kirim tadi salah. Ini link yang benar."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Budget-nya sudah disetujui atau belum?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Ini ide awal saya untuk kelasnya. Saya ingin tahu pendapatmu dulu."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Tolong coba dites di HP ya, apakah tampilannya sudah pas?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Menurut saya desainnya terlihat terlalu penuh. Mungkin perlu lebih lega."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Boleh minta daftar nama-namanya?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Saya akan offline selama dua jam ke depan. Kalau ada yang mendesak, hubungi saya nanti ya."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Kenapa angkanya berubah ya? Tolong dicek lagi."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Silakan dilanjutkan saja."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Boleh minta satu contoh lagi?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Harganya masih belum final, ya."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Boleh tolong hapus file lama itu?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Sudah berfungsi kok, tidak perlu diubah lagi."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Laporannya telat sampai besok ya, maaf banget. Aku usahakan selesai paling lambat besok pagi."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Bisa tolong review slide aku sebentar nggak? Aku mau pastikan alurnya sudah pas."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Maaf, aku nggak bisa ikut meeting hari Jumat ya. Ada agenda lain yang nggak bisa aku geser."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Makasih banyak ya buat perbaikannya tadi, cepat banget! Sangat membantu."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Versi terbaru yang paling up to date yang mana ya?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Tim, server sudah kembali normal ya. Silakan dicek lagi kalau ada yang masih error."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Boleh minta nomor invoice-nya? Aku perlu untuk catatan pembayaran."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Aku setuju sama opsi B. Menurut aku itu paling masuk akal."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Jangan lupa isi formulirnya ya, deadline-nya sebentar lagi."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Bisa geser call-nya ke jam 3 sore nggak? Terima kasih."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Tombol di halaman login rusak nih, waktu diklik nggak ada respons. Tolong dicek ya."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Bisa tolong dibuat teksnya lebih pendek nggak? Terlalu panjang untuk slide."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Maaf ya, link yang aku kirim tadi salah. Ini link yang benar."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Budget-nya sudah di-approve belum ya?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Aku punya ide awal untuk kelasnya nih, mau kita bahas bareng. Nanti aku kirim detailnya."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Bisa tolong dites di HP ya? Aku mau lihat tampilannya di layar kecil."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Desainnya kelihatan terlalu penuh menurut aku. Coba kurangi elemen yang nggak perlu."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Bisa minta daftar namanya nggak? Aku perlu buat laporan."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Aku bakal offline dua jam ya, kalau ada yang urgent tolong chat aja."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Kok angkanya berubah ya? Ada yang tahu alasannya?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Silakan lanjut aja, aku sudah setuju."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Bisa tambah satu contoh lagi nggak? Biar lebih jelas maksudnya."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Harganya masih open ya, belum fix."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Boleh hapus file lama yang nggak kepakai nggak? Biar foldernya lebih rapi."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Sudah jalan kok, tinggal dicoba aja."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "The report is late until tomorrow, sorry for the delay. I'll send it first thing in the morning."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you review slide 4 when you have a moment? Let me know if anything looks off."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "I can't make the meeting on Friday, I have another commitment. Could we move it or send me the notes?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Thanks so much for the quick fix, it saved us a lot of time!"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Which version is the latest one? I want to make sure we're working from the right file."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Good news: the server is back up and everything is running again."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you send me the invoice number? I need it for our records."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "I agree with option B. It seems simpler and easier to maintain."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Just a reminder to fill in the form before end of day, please."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could we move our call to 3 pm instead? That would work better for me."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "The button on the login page is broken. It doesn't respond when I click it, so could you take a look?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you make the text shorter? It's a bit long for the space we have."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Sorry about the wrong link in my last email. Here is the correct one."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Has the budget been approved yet? I need to know before we plan the next steps."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Here's a first idea for the class: we could start with a short group activity to get everyone talking."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you test the page on your phone and tell me how it looks?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "I think the design looks too crowded. Maybe we can remove a few elements and add more space."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you send me a list of names for the invitation? Just first and last names is fine."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "I'll be offline for the next two hours, so I may be slow to reply. I'll get back to you afterward."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Why did the numbers change since yesterday? Did something update in the data?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Go ahead and proceed with it. You have my approval."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you share one more example? It would really help me understand the idea."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "The price is still open for now, so we can talk about it further if you like."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you delete the old file from the shared folder? We don't need it anymore."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "It already works on my end, so you shouldn't need to change anything."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "The report is late until tomorrow, sorry about that. I'm still finishing the last section and want it to be right."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you take a quick look at slide 4 when you get a chance? I'm not sure the chart makes sense."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "I can't make the meeting on Friday, sorry. Could we do it another day?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Thanks so much for the quick fix, you saved me a lot of time!"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Quick question: which version is the latest one?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Good news, the server is back up."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you send me the invoice number?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "I agree with option B."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Just a reminder to fill in the form when you have a moment."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Would it be possible to move our call to 3 pm?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "The button on the login page seems broken. It doesn't respond when I click it."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you make this text a bit shorter?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Sorry, I sent you the wrong link earlier. Here's the correct one."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Hey, has the budget been approved yet?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "I have a first idea for the class. Want to hear it?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you test this on your phone and let me know how it looks?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "The design looks a bit too crowded to me."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you send me the list of names?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "I'll be offline for about two hours, so I might be slow to reply."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Why did the numbers change? Did something get updated?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Go ahead, you have my OK."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you give me one more example? That would really help."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "The price is still open, so we can talk about it."
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you delete the old file when you get a chance?"
+},
+{
+"model": "claude-haiku-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "It already works, no need to change anything."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Halo, laporannya terlambat ya, baru bisa saya kirim besok. Mohon maaf atas keterlambatannya."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Hai Rina, bisa tolong cek satu slide saya? Saya ingin memastikan alurnya sudah jelas sebelum presentasi. Terima kasih sebelumnya!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Maaf, hari Jumat saya tidak bisa ikut rapat. Kalau ada notulennya, tolong kirim ke saya ya."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Makasih banyak ya sudah cepat membereskannya, sangat membantu!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Versi mana yang paling baru ya? Saya takut salah pakai file."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Tim, server sudah kembali normal ya. Silakan lanjut bekerja seperti biasa. Kalau masih ada kendala, kabari saya."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Boleh minta nomor invoicenya? Mau saya cocokkan dengan data pembayaran."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Saya setuju dengan opsi B, menurut saya itu yang paling masuk akal untuk saat ini."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Hai, cuma mengingatkan soal formulirnya ya. Batas pengisiannya sebentar lagi, jadi mohon segera diselesaikan."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Apakah teleponnya bisa dipindah ke jam 3 sore? Jadwal saya agak bentrok di jam semula."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Tombol di halaman login sepertinya rusak, tidak merespons saat diklik. Sudah saya coba di dua browser dan hasilnya sama. Tolong dicek ya."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Bisa tolong dibuat lebih singkat teksnya? Sekarang masih terlalu panjang untuk ditampilkan."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Maaf ya, link yang tadi salah. Ini link yang benar, silakan dipakai yang ini."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Anggarannya sudah disetujui belum ya? Saya perlu kepastian sebelum mulai memesan."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Ini baru ide awal untuk kelasnya: kita mulai dengan diskusi singkat, lalu lanjut praktik berkelompok. Nanti kita sempurnakan bareng-bareng. Bagaimana menurutmu?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Tolong coba tes di ponsel ya, saya ingin tahu tampilannya sudah rapi atau belum."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Menurut saya desainnya masih terlalu ramai. Mungkin bisa dikurangi elemennya supaya lebih mudah dibaca."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Bisa minta daftar nama pesertanya? Saya perlu untuk menyiapkan sertifikat."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Saya offline sekitar dua jam ya, ada rapat. Nanti saya balas begitu selesai."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Kenapa angkanya berubah dari versi kemarin? Ada data yang diperbarui atau ada kesalahan input?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Silakan lanjut saja, tidak apa-apa."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Boleh minta satu contoh lagi? Supaya saya lebih paham maksudnya."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Untuk harganya masih terbuka ya, kita bisa bicarakan lagi nanti."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "File lama yang itu boleh dihapus? Sepertinya sudah tidak dipakai lagi dan cuma memenuhi folder."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a normal message to a colleague",
+"text": "Sudah jalan kok sekarang, tadi sempat saya coba dan hasilnya aman."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Laporannya telat ya, baru kelar besok."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Hai, bisa tolong review satu slide aku nggak? Cuma slide 5 kok, mau mastiin alurnya enak dibaca. Makasih ya!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Maaf, Jumat aku nggak bisa ikut meeting."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Makasih banget ya udah bantu benerin cepet!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Versi yang paling baru yang mana ya?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Tim, servernya sudah nyala lagi ya. Silakan lanjut kerja seperti biasa, kabari kalau masih ada yang error."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Boleh minta nomor invoicenya?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Aku setuju sama opsi B."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Jangan lupa isi formulirnya ya, deadline-nya sebentar lagi lho."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Teleponnya bisa dimundurin jadi jam 3 sore nggak?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Tombol di halaman login-nya rusak nih, nggak bisa diklik sama sekali. Aku udah coba di dua browser tapi hasilnya sama. Tolong dicek ya."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Bisa dibuat lebih singkat nggak teksnya?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Duh maaf ya, linknya salah. Ini yang benar ya."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Budgetnya sudah disetujui belum?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Ada ide awal nih buat kelasnya: bikin sesi kecil yang santai dulu, lalu lanjut praktik langsung. Menurutmu gimana? Nanti kita kembangin bareng."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Bisa tolong dites di HP juga nggak?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Menurutku desainnya kelihatan terlalu penuh deh."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Boleh minta daftar namanya?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Aku offline dua jam ya, nanti kukabarin lagi begitu balik."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Kok angkanya berubah ya? Ada yang update datanya?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Silakan lanjut aja!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Boleh minta satu contoh lagi biar makin jelas?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Harganya masih bisa nego kok."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "File lama yang itu boleh dihapus nggak? Kayaknya udah nggak kepakai dan cuma menuh-menuhin folder."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "Indonesian",
+"style": "a short casual chat message",
+"text": "Udah jalan kok sekarang, tadi aku coba aman."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Hi all, the report will be late. I'll have it ready by tomorrow."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Hi Anna, could you take a quick look at slide 7 before I send the deck out? I'm not sure the chart is clear enough. Thanks!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Thanks for the invite, but I can't make the Friday meeting. Could you send me the notes afterward?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Thanks for the quick fix, Tom. It works perfectly now!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Which version of the file is the latest? I have two with different dates."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Good news, team: the server is back up. Let me know if you notice anything odd."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you send me the invoice number for the March order? I need it for the booking."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "I agree with option B. It's simpler and fits our timeline better."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Quick reminder to send in the expense form by Thursday, so it can go through this month's payment run."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Would it be possible to move our call to 3 pm today? I have another meeting that is running over."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Hi, the Login button on the login page doesn't respond when I click it. I tried Chrome and Firefox and it happens in both. Could someone take a look?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you shorten the text for the homepage to about 100 words? It's a bit long for the space we have."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Sorry, I sent you the wrong link earlier. Here is the correct one, and please ignore the first."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Do you know if the budget for the new project has been approved yet? I'd like to start booking things."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Here's a first idea for the class: we start with a short group discussion and then move to a hands-on exercise. I'd like to hear what you think before I work out the details."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you test the new page on your phone and tell me if anything looks off? I only checked it on my laptop."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "I think the design looks too crowded. Maybe we can remove one or two elements and give the text more space."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Can you send me a list of the names of everyone attending on Monday? I need it for the badges."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "I'll be offline for the next two hours. Please message me if something urgent comes up and I'll reply as soon as I'm back."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Why did the numbers in the sales sheet change since yesterday? The total is now different and I can't see what was updated."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Go ahead, you have my okay."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Could you give me one more example of how this works? It would help me explain it to the client."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "The price is still open, so we can't confirm anything with the client yet. I'll tell you as soon as we hear back."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Is it okay if I delete the old draft from the shared folder? It looks like nobody has used it for months."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a normal message to a colleague",
+"text": "Good news, it already works on my side. I didn't need to change anything, so you can skip that step."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Heads up, the report will be late. You'll have it tomorrow."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Hey, do you have a minute to look over slide 4 for me? I'm not sure the chart is clear enough."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Sorry, I can't do the meeting on Friday. Could we find another day?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Thanks so much for the quick fix, that saved me a lot of time!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Quick question: which version is the latest? I want to make sure I'm working on the right one."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Good news, the server is back up. Let me know if you see anything odd."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you send me the invoice number when you get a chance?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "I agree with option B. It seems simpler and safer to me."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Friendly reminder about the form, it's due soon. Let me know if you need any help with it!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Would it be okay to move our call to 3 pm? Something came up earlier in the day."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "The button on the login page is broken. I click it and nothing happens. Can someone take a look?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you make the text a bit shorter? It's a little long for the page."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Oops, sorry about the wrong link! Here's the right one."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Do you know if the budget has been approved yet?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "I have a first idea for the class: we could start with a small group activity and then talk about it together. What do you think? It's still rough, so feel free to change it."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you test this on your phone and tell me if it looks okay?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "The design looks too crowded to me. Maybe we can remove a few things?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Can you send me a list of the names, please?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "I'll be offline for the next two hours. Message me if it's urgent and I'll reply when I'm back."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Why did the numbers change since yesterday? Did something get updated?"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Go ahead, you have my OK!"
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Could you give me one more example? That would help me understand."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "The price is still open, so nothing is decided yet."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Is it okay if I delete the old file? I think we don't need it anymore."
+},
+{
+"model": "claude-sonnet-5-5",
+"lang": "English",
+"style": "a short casual chat message",
+"text": "Actually, it already works now, so you don't need to do anything. Thanks anyway!"
+}
+]
