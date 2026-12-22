@@ -8,6 +8,11 @@
     forget NAME --yes   delete a profile
     samples             print real messages, varied or nearest to a text
     brief "SUBJECT"     what to read before writing one message
+    check [FILE]        hold a draft against the voice (--fix, --diff, --json)
+    card                print the voice card again (--full for every habit)
+    rules add|list|remove   rules you state yourself; they beat the numbers
+    diff A B            what changed between two profiles, or before and after a date
+    demo                see it work on a made-up writer, no setup
 
 The 1.0 commands still work: ingest, analyze, render, check --profile.
 Data lives in ~/.voiceprint (VOICEPRINT_HOME or --home change it).
@@ -23,7 +28,7 @@ if HERE not in sys.path:
 from vplib import __version__  # noqa: E402
 from vplib.legacy import CHANGELOG_PATH, write_json  # noqa: E402,F401
 
-OLD = ('ingest', 'analyze', 'render', 'check')
+OLD = ('ingest', 'analyze', 'render')
 
 
 def main(argv=None):
@@ -33,7 +38,8 @@ def main(argv=None):
             stream.reconfigure(encoding='utf-8', errors='replace')
         except (AttributeError, ValueError):
             pass
-    if '--version' in argv or '--changelog' in argv or (argv and argv[0] in OLD):
+    if '--version' in argv or '--changelog' in argv or (argv and argv[0] in OLD) or (
+            argv[:1] == ['check'] and any(a.split('=')[0] == '--profile' for a in argv)):
         from vplib import legacy
         return legacy.main(argv)
     try:

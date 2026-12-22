@@ -306,11 +306,28 @@ def parser(doc):
     c.add_argument('--raw', action='store_true', help='no redaction')
     c.add_argument('--json', action='store_true')
     c.set_defaults(func=cmd_brief)
+    from . import check, extra
+    extra.add_parsers(sub, base)
+    c = sub.add_parser('check', parents=[base], help='hold a draft against the voice')
+    c.add_argument('files', nargs='*', metavar='FILE', help='draft files (default: stdin)')
+    c.add_argument('--file', action='append', default=[], dest='files_flag', help=argparse.SUPPRESS)
+    c.add_argument('--text')
+    c.add_argument('--jsonl', action='store_true', help='one draft per line')
+    c.add_argument('--as', dest='name', default='me')
+    c.add_argument('--channel')
+    c.add_argument('--fix', action='store_true', help='print the draft with the mechanical fixes')
+    c.add_argument('--diff', action='store_true', help='show what --fix changes')
+    c.add_argument('--max-chars', type=int)
+    c.add_argument('--all', action='store_true', help='every remark')
+    c.add_argument('--json', action='store_true')
+    c.set_defaults(func=check.cmd_check)
     return p
 
 
 def main(argv, doc, script):
     args = parser(doc).parse_args(argv)
+    if getattr(args, 'files_flag', None):
+        args.files = args.files + args.files_flag
     try:
         return args.func(args, script)
     except Stop as e:

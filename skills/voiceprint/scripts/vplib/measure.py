@@ -274,6 +274,16 @@ def habits(msgs):
     return out, sorted(w for w, c in lower.most_common(1500) if c > 1)
 
 
+def counts(msgs):
+    """How many messages have each habit, so a remark can say "2 of 214"."""
+    texts = [r['text'].strip() for r in msgs]
+    out = {k: sum(1 for t in texts if re.search(p, t)) for k, p in HABITS.items()}
+    firsts = [re.search(r'[^\W\d_]', legacy.strip_noise(t).strip()) for t in texts]
+    out['starts_lower'] = sum(1 for m in firsts if m and m.group(0).islower())
+    out['starts_capital'] = sum(1 for m in firsts if m and m.group(0).isupper())
+    return out
+
+
 def measure(msgs, contrast):
     msgs = sorted(msgs, key=lambda r: r.get('ts') or 0)
     out = legacy.measure(msgs)
@@ -282,6 +292,13 @@ def measure(msgs, contrast):
     out['theirs'] = theirs(msgs, contrast)
     out['habits'], out['lower_words'] = habits(msgs)
     out['long_form'] = long_form(msgs)
+    out['counts'] = counts(msgs)
+    out['by_channel'] = {}
+    for channel in sorted({r.get('channel') or '' for r in msgs} - {''}):
+        part = [r for r in msgs if r.get('channel') == channel]
+        if len(part) >= 30:
+            out['by_channel'][channel] = {'n': len(part), 'counts': counts(part),
+                                          'length': legacy.measure(part)['length']}
     cut = len(msgs) // 2
     older = legacy.measure(msgs[:cut])['length']['median']
     newer = legacy.measure(msgs[cut:])['length']['median']
