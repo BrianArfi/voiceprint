@@ -12,7 +12,7 @@
 | `rules add "RULE"`, `rules list`, `rules remove N` | rules the person states; they beat the numbers, at most 20 |
 | `rules --kit`, `rules --rules-from FILE` | samples and questions to write rules from; read a list such as a style guide |
 | `samples [--like TEXT] [--channel C] [-n 8]` | real messages, varied or nearest |
-| `diff` , `diff --date 2025-09-01`, `diff --months 3`, `diff A B` | what changed over time, or between two profiles |
+| `diff`, `diff --date 2025-09-01`, `diff --months 3`, `diff A B` | what changed over time, or between two profiles |
 | `profiles` | list the saved profiles |
 | `forget NAME --yes` | delete a profile |
 | `demo [--lang en\|id]` | the whole flow on a made-up writer |
