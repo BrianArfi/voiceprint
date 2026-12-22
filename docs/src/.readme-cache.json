@@ -1,0 +1,34 @@
+{
+ "jobs": {
+  "demo": {
+   "captured": 38,
+   "files": {
+    "../demo.gif": "bcaf97f18a3dde2a3873480da6c578cbbfb7bacee0dc432761d92188c9a8105e"
+   },
+   "key": "4dd136df07c196c9aed9ebe1ea01bc1cc9e5d5f3103b418cccaf0288b5f35f32",
+   "line": "demo.gif 0.6 MB, 133 frames",
+   "seconds": 12.6,
+   "warnings": []
+  },
+  "hero": {
+   "captured": 90,
+   "files": {
+    "../hero.gif": "a1677601107667b9cf849c9f42729e219f326c873ab1d741f36c3c3553c1ddcb"
+   },
+   "key": "7134982897882b6f7add482f2ecb8e7bba2013eda5bf1acdb244407073782cea",
+   "line": "hero.gif 0.4 MB, 108 frames",
+   "seconds": 11.3,
+   "warnings": []
+  },
+  "social": {
+   "captured": 1,
+   "files": {
+    "../social.png": "67283944d0532152ba8dd2cb59fe3c5185d82e48203d6ecd6dfe3432ae638a01"
+   },
+   "key": "55ac87279f64ddf120153cd0f51b3043334606d557b97c96fb0112a19f96adef",
+   "line": "still social.png",
+   "seconds": 22.1,
+   "warnings": []
+  }
+ }
+}

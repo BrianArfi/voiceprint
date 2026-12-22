@@ -16,7 +16,7 @@ Nia is a made-up writer. Half of Nia's messages are under 49 characters, every o
 
 > Hi there,
 >
-> I hope this email finds you well. The export slips to tomorrow morning &mdash; sorry, that one is on me.
+> I hope this email finds you well. The export slips to tomorrow morning ... sorry, that one is on me.
 >
 > Please let me know if you have any questions.
 >
