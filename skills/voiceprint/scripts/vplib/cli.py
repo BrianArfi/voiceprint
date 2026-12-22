@@ -7,7 +7,7 @@ import os
 import re
 from collections import Counter
 
-from . import __version__, clean, legacy, measure, sources, store
+from . import __version__, clean, legacy, store
 
 NEXT_BEST = 'a WhatsApp or Slack export'
 
@@ -25,8 +25,13 @@ def _command(script, cmd, args, extra=''):
     return 'python "%s" %s%s%s%s%s' % (script, cmd, paths, name, keep, extra)
 
 
+def emit(args, data, text):
+    print(json.dumps(data, ensure_ascii=False, separators=(',', ':')) if args.json else text)
+
+
 def _collect(args, me):
     """(kinds, rows) from the given paths, or from local sources when there is none."""
+    from . import sources
     kinds, rows = [], []
     if not args.paths:
         found = sources.local_sources()
@@ -51,6 +56,7 @@ def _collect(args, me):
 
 
 def build(args, script):
+    from . import card, measure, score, sources
     cmd = args.cmd
     folder = store.profile_dir(args.name, args.home)
     old = store.read_profile(folder)
@@ -94,33 +100,47 @@ def build(args, script):
     names = set((old or {}).get('names') or [])
     names.update(r['who'] for r in rows if r['who'] not in ('me', 'assistant') and r['who'])
     used_me = {m for m in me if m} | {r['who'] for r in rows if r['mine'] and r['who'] != 'me'}
-    stats = measure.measure(kept, contrast)
+    stats = measure.measure(kept, contrast or score.shipped())
+    model, off = train_score(kept, contrast, stats)
+    store.write_score(folder, model)
+    summary = {'off': off} if off else {k: model[k] for k in ('trained_on', 'own_median', 'assistant_median')}
     store.write_profile(folder, {'version': __version__, 'name': args.name, 'me': sorted(used_me),
-                                 'names': sorted(names), 'sources': all_kinds, 'stats': stats})
-    report(args, script, folder, all_kinds, kept, contrast, dropped, stats)
+                                 'names': sorted(names), 'sources': all_kinds, 'score': summary,
+                                 'stats': stats})
+    text = card.write_card(folder, store.read_profile(folder), kept)
+    report(args, script, folder, all_kinds, kept, contrast, dropped, stats, summary, text)
     return 0
 
 
-def report(args, script, folder, kinds, kept, contrast, dropped, stats):
+def train_score(kept, contrast, stats):
+    """(model, None), or (None, why there is no score)."""
+    from . import score
+    assistant = [r['text'] for r in contrast if r.get('who') == 'assistant']
+    known = [(v, k) for k, v in stats['languages'].items() if k != 'unknown']
+    share, top = max(known) if known else (0, '')
+    if top not in ('en', 'id', '') and share >= 30 and len(assistant) < 200:
+        return None, 'no assistant examples in their main language (%s)' % top
+    return score.train([r['text'] for r in kept], [r['text'] for r in score.shipped()] + assistant)
+
+
+def report(args, script, folder, kinds, kept, contrast, dropped, stats, summary, card_text):
     path = os.path.join(folder, store.PROFILE)
-    agent_only = set(kinds) <= set(sources.AGENT_SOURCES)
+    agent_only = set(kinds) <= {'claude-code', 'codex'}
     if args.json:
-        print(json.dumps({'profile': args.name, 'path': path, 'sources': kinds, 'messages': len(kept),
-                          'contrast': len(contrast), 'dropped': dict(dropped), 'agent_only': agent_only,
-                          'length': stats['length']}, ensure_ascii=False, separators=(',', ':')))
+        emit(args, {'profile': args.name, 'path': path, 'sources': kinds, 'messages': len(kept),
+                    'contrast': len(contrast), 'dropped': dict(dropped), 'agent_only': agent_only,
+                    'length': stats['length'], 'score': summary, 'card': card_text}, '')
         return
-    length = stats['length']
-    print('%s: %d messages of yours (%s), %d for contrast' % (args.name, len(kept), ', '.join(kinds), len(contrast)))
+    print('%s: %d messages of yours (%s), %d from others for contrast' % (
+        args.name, len(kept), ', '.join(kinds), len(contrast)))
     if dropped:
         print('set aside: ' + ', '.join('%d %s' % (n, k) for k, n in dropped.most_common()))
-    print('length: half under %d characters, 3 in 4 under %d' % (length['median'] + 1, length['p75'] + 1))
-    print('start lowercase %s%%, no final punctuation %s%%, ask a question %s%%' % (
-        stats['capitals'].get('starts_lower', 0), stats['final'].get('none', 0),
-        stats['markers']['question_mark']['pct']))
-    print('languages: ' + ', '.join('%s %s%%' % kv for kv in list(stats['languages'].items())[:3]))
-    words = [w['text'] for w in stats['theirs']['words'][:8]]
-    if words:
-        print('their words: ' + ', '.join('"%s"' % w for w in words))
+    print('\n%s\n' % card_text)
+    if 'off' in summary:
+        print('no style score: %s' % summary['off'])
+    else:
+        print('style score ready: your own messages land near %d, assistant text near %d' % (
+            summary['own_median'], summary['assistant_median']))
     if agent_only:
         print('note: these are prompts typed to an agent, not messages to people. Best next source: %s.' % NEXT_BEST)
     if len(kept) < 30:
@@ -129,7 +149,8 @@ def report(args, script, folder, kinds, kept, contrast, dropped, stats):
         print('warning: newer messages are much longer than older ones (%d against %d). Your writing '
               'changed, or AI drafts are in the corpus.' % (stats['drift']['newer_median'], stats['drift']['older_median']))
     print('saved: %s' % path)
-    print('next: python "%s" samples%s' % (script, '' if args.name == 'me' else ' --as ' + args.name))
+    print('next: python "%s" brief "what you want to say"%s' % (
+        script, '' if args.name == 'me' else ' --as ' + args.name))
 
 
 # -- samples ----------------------------------------------------------------
@@ -242,6 +263,11 @@ def cmd_forget(args, script):
     return 0
 
 
+def cmd_brief(args, script):
+    from . import card
+    return card.cmd_brief(args, script)
+
+
 def parser(doc):
     base = argparse.ArgumentParser(add_help=False)
     base.add_argument('--home', help='profile store (default ~/.voiceprint)')
@@ -273,6 +299,13 @@ def parser(doc):
     c.add_argument('profile')
     c.add_argument('--yes', action='store_true')
     c.set_defaults(func=cmd_forget)
+    c = sub.add_parser('brief', parents=[base], help='what to read before writing one message')
+    c.add_argument('subject', help='what you want to say')
+    c.add_argument('--channel')
+    c.add_argument('--as', dest='name', default='me')
+    c.add_argument('--raw', action='store_true', help='no redaction')
+    c.add_argument('--json', action='store_true')
+    c.set_defaults(func=cmd_brief)
     return p
 
 

@@ -248,12 +248,39 @@ def long_form(msgs):
     }
 
 
+GREETING = re.compile(r'(?i)^\s*(hi|hello|hey|dear|halo|hai|good (morning|afternoon|evening)'
+                      r'|selamat (pagi|siang|sore|malam)|yth|hola|bonjour|hallo)\b')
+SIGNOFF = re.compile(r'(?i)(^|\n)\s*(best regards|kind regards|warm regards|regards|sincerely|best|cheers'
+                     r'|many thanks|hormat (saya|kami)|salam( hangat| sukses)?)\s*,?\s*(\n[^\n]{0,40})?\s*$')
+HABITS = {
+    'greeting': GREETING.pattern, 'signoff': SIGNOFF.pattern, 'em_dash': r'\u2014| \u2013 ',
+    'exclamation': r'!(?!=)', 'double_exclamation': r'!!', 'emoji': EMOJI.pattern,
+    'full_stop': r'(?<!\.)\.\s*$', 'bold': r'\*\*[^*\n]+\*\*', 'heading': r'(?m)^#{1,6}\s+\S',
+    'bullets': r'(?m)^\s*[-*\u2022]\s+\S', 'question': r'\?',
+}
+
+
+def habits(msgs):
+    # Percent of messages with each habit, and the words they write in lowercase.
+    total = len(msgs)
+    out = {k: legacy.pct(sum(1 for r in msgs if re.search(p, r['text'].strip())), total)
+           for k, p in HABITS.items()}
+    lower = Counter()
+    for r in msgs:
+        for w in legacy.strip_noise(r['text']).split()[1:]:
+            w = w.strip('.,!?:;()')
+            if w.isalpha() and w.islower():
+                lower[w] += 1
+    return out, sorted(w for w, c in lower.most_common(1500) if c > 1)
+
+
 def measure(msgs, contrast):
     msgs = sorted(msgs, key=lambda r: r.get('ts') or 0)
     out = legacy.measure(msgs)
     out.update(shape(msgs))
     out['openers'] = [o for o in legacy.openers(clean.unique_texts(msgs), 10) if o['count'] > 1]
     out['theirs'] = theirs(msgs, contrast)
+    out['habits'], out['lower_words'] = habits(msgs)
     out['long_form'] = long_form(msgs)
     cut = len(msgs) // 2
     older = legacy.measure(msgs[:cut])['length']['median']

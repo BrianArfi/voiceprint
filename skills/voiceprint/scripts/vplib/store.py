@@ -10,7 +10,8 @@ from collections import Counter
 
 CORPUS, CONTRAST, PROFILE, RULES, CARD = ('corpus.jsonl', 'contrast.jsonl', 'profile.json',
                                           'rules.md', 'card.md')
-FILES = (CORPUS, CONTRAST, PROFILE, RULES, CARD)
+SCORE = 'score.json'
+FILES = (CORPUS, CONTRAST, PROFILE, RULES, CARD, SCORE)
 FIELDS = ('text', 'ts', 'channel', 'chat', 'who')
 
 
@@ -121,3 +122,32 @@ def forget(name, override=None):
     except OSError:
         pass
     return True
+
+
+def read_score(folder):
+    path = os.path.join(folder, SCORE)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def write_score(folder, model):
+    """The score model, or none: an old one must not outlive the corpus it was made from."""
+    path = os.path.join(folder, SCORE)
+    if model:
+        write_text(path, json.dumps(model, ensure_ascii=False, separators=(',', ':')))
+    elif os.path.exists(path):
+        os.remove(path)
+
+
+def read_rules(folder):
+    path = os.path.join(folder, RULES)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as f:
+        return [line[2:].strip() for line in f if line.startswith('- ')]
+
+
+def write_rules(folder, rules):
+    write_text(os.path.join(folder, RULES), ''.join('- %s\n' % r for r in rules))

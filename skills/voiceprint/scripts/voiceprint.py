@@ -7,6 +7,7 @@
     profiles            list the saved profiles
     forget NAME --yes   delete a profile
     samples             print real messages, varied or nearest to a text
+    brief "SUBJECT"     what to read before writing one message
 
 The 1.0 commands still work: ingest, analyze, render, check --profile.
 Data lives in ~/.voiceprint (VOICEPRINT_HOME or --home change it).

@@ -5,13 +5,9 @@ import argparse
 import json
 import os
 import re
-import shutil
-import subprocess
 import sys
 import time
 import unicodedata
-import urllib.parse
-import urllib.request
 from collections import Counter
 
 from . import __version__
@@ -69,6 +65,8 @@ def die(msg):
 # --------------------------------------------------------------------------
 
 def slack_api(token, method, params):
+    import urllib.request
+    import urllib.parse
     url = 'https://slack.com/api/%s?%s' % (method, urllib.parse.urlencode(params))
     req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token})
     last = None
@@ -276,6 +274,7 @@ def flag_ai_drafted(rows, scan_dirs, min_words):
 
     True = found in the scanned tree, False = not found, None = too short to tell.
     """
+    import subprocess
     hit_cache, warned = {}, set()
     for r in rows:
         clean = strip_noise(r['text'])
@@ -314,6 +313,7 @@ def flag_ai_drafted(rows, scan_dirs, min_words):
 
 
 def cmd_ingest(args):
+    import shutil
     handler = {
         'slack': ingest_slack,
         'slack-export': ingest_slack_export,
