@@ -50,12 +50,12 @@ def test_card_and_brief_are_stable_small_and_private(tmp_path, sandbox_home):
     card = sandbox_home / '.voiceprint' / 'me' / 'card.md'
     text = card.read_text(encoding='utf-8')
     assert 'HOW THEY WRITE' in first.stdout and 'style score ready' in first.stdout
-    assert len(text) <= 700 * 4
+    assert len(text) <= 450 * 4
     run('learn', path)
     assert card.read_text(encoding='utf-8') == text
     brief = run('brief', 'email me about the cache')
     assert brief.returncode == 0, brief.stdout + brief.stderr
-    assert len(brief.stdout) <= 900 * 4
+    assert len(brief.stdout) <= 650 * 4
     assert 6 <= sum(line.startswith('- ') for line in brief.stdout.splitlines()) <= 8
     for out in (text, brief.stdout):
         assert 'example.com' not in out and '812' not in out

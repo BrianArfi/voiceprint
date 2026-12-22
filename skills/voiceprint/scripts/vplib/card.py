@@ -5,7 +5,7 @@ import time
 
 from . import clean, cli, legacy, store
 
-CARD_TOKENS, BRIEF_TOKENS = 700, 900
+CARD_TOKENS, BRIEF_TOKENS = 450, 650
 LANGS = {'en': 'English', 'id': 'Indonesian', 'es': 'Spanish', 'pt': 'Portuguese', 'fr': 'French',
          'de': 'German', 'it': 'Italian', 'tr': 'Turkish', 'vi': 'Vietnamese', 'pl': 'Polish',
          'nl': 'Dutch', 'tl': 'Tagalog'}
