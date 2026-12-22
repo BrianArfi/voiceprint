@@ -109,16 +109,15 @@ Where to get an export from each app: [sources](skills/voiceprint/references/sou
 
 ## Measured
 
-What an agent reads before it writes, in estimated tokens (characters / 4):
+What an agent reads before it writes one message, in estimated tokens (characters / 4). Made-up writers with 300 messages each, the same messages for both versions:
 
-| Version | Reads | Tokens |
-| :-- | :-- | --: |
-| 1.0, on a sample of 300 messages | `voice.md` and `voice_prompt.txt` | 2,636 + 723 |
-| 2.0.0, on a real profile of 963 messages | the card, and the brief for one message | about 240, about 460 |
+| Writer | 1.0, `voice.md` | 2.0.0, `brief` |
+| :-- | --: | --: |
+| Short lines, no capitals | 1,468 | 256 |
+| Full sentences and greetings | 1,814 | 342 |
+| Long, wandering sentences | 1,500 | 472 |
 
-The two rows use different messages, so read them as sizes, not as an exact ratio.
-
-On those 963 messages `quick` took 3.7 s, `check` 0.2 s and `brief` 0.24 s.
+Repeat it with `python tests/bench_tokens.py`. On a real profile of 963 messages the brief is about 460 tokens; `quick` took 3.7 s, `check` 0.2 s and `brief` 0.24 s.
 
 The score, tested on one real person who writes mostly casual Indonesian. It learned from the older 70% of 1,368 typed messages and was tested on the newer 405 (22 December 2026):
 
