@@ -30,9 +30,9 @@ Only one sentence of it is something Nia would say. "Write like me" does not fix
 
 <!-- install:start -->
 ```text
-Claude Code        claude plugin install voiceprint --marketplace BrianArfi/voiceprint
-Codex, Cursor and 40+ agents      npx skills add BrianArfi/voiceprint
-claude.ai          download voiceprint.zip from the latest release and upload it at claude.ai/customize/skills
+Claude Code                   claude plugin install voiceprint --marketplace BrianArfi/voiceprint
+Codex, Cursor and 40+ agents  npx skills add BrianArfi/voiceprint
+claude.ai                     download voiceprint.zip from https://github.com/BrianArfi/voiceprint/releases/latest and upload it at claude.ai/customize/skills
 ```
 <!-- install:end -->
 
@@ -182,12 +182,12 @@ Yes, `quick` with no path reads them. Messages you sent to people are a better s
 
 ## Related skills
 
-- `deck-visuals`: write about 100 short lines, get a slide deck that shows ideas as pictures
-- `ai-prototype-kit`: describe screens in plain text, get a clickable prototype or a page to share
-- `artifact-comments`: pin comments to the exact spot on any HTML page
-- `animated-readme`: a README people get in ten seconds, with GIFs rendered from HTML
-- `gdoc-surgical`: edit a live Google Doc without wiping other people's edits
-- `id-voice-gate`: catch AI Indonesian that reads like a translation
+- [deck-visuals](https://github.com/BrianArfi/deck-visuals): write about 100 short lines, get a slide deck that shows ideas as pictures
+- [ai-prototype-kit](https://github.com/BrianArfi/ai-prototype-kit): describe screens in plain text, get a clickable prototype or a page to share
+- [artifact-comments](https://github.com/BrianArfi/artifact-comments): pin comments to the exact spot on any HTML page
+- [animated-readme](https://github.com/BrianArfi/animated-readme): a README people get in ten seconds, with GIFs rendered from HTML
+- [gdoc-surgical](https://github.com/BrianArfi/gdoc-surgical): edit a live Google Doc without wiping other people's edits
+- [id-voice-gate](https://github.com/BrianArfi/id-voice-gate): catch AI Indonesian that reads like a translation
 
 All seven: https://github.com/BrianArfi/skills
 
