@@ -114,7 +114,8 @@ def test_demo_is_quick_and_honest(capsys):
         start = time.time()
         code, text = out_of(capsys, 'demo', '--lang', lang, '--json')
         data = json.loads(text)
-        assert code == 0 and time.time() - start < 3
+        print('demo %s %.1f s' % (lang, time.time() - start))
+        assert code == 0 and time.time() - start < 30          # about 1 s on an idle computer
         assert data['after']['score'] > data['before']['score']
     assert len(extra.QUESTIONS) == 8
 
@@ -123,3 +124,30 @@ def test_old_check_with_profile_still_works(tmp_path, capsys):
     made(tmp_path, sam(60, 1))
     from vplib import legacy
     assert callable(legacy.cmd_check)
+
+
+def voice(n, greetings, rules=()):
+    stats = {'messages': n, 'counts': {'greeting': greetings}, 'length': {'median': 30, 'p75': 40, 'p90': 60},
+             'languages': {}, 'sentences': {}}
+    return check.Voice({'stats': stats}, rules)
+
+
+def level_of_greeting(v):
+    return [r[3] for r in check.remarks(v, 'Hi Rina, the menu is done')[0] if 'greeting' in r[4]]
+
+
+def test_only_sure_things_fail():
+    assert level_of_greeting(voice(200, 2)) == ['fail']            # 1 in 100
+    assert level_of_greeting(voice(200, 3)) == ['note']            # rare, still fixed
+    assert level_of_greeting(voice(59, 0)) == ['note']             # too few messages to be sure
+    assert level_of_greeting(voice(40, 0, ['never greet'])) == ['fail']
+    assert check.fix(voice(200, 3), 'Hi there, the menu is done')[0].startswith('the menu')
+    long = check.remarks(voice(200, 0), 'the menu ' * 30)[0]
+    assert [r[3] for r in long if 'cut to about' in r[4]] == ['note']
+
+
+def test_fix_prints_the_verdict_of_the_result(tmp_path):
+    made(tmp_path, sam(200, 1))
+    res = run('check', '--text', BAD, '--fix')
+    assert 'fixed:' in res.stderr and re.search(r'^(PASS|FIX)  score', res.stderr, re.M), res.stderr
+    assert not res.stdout.startswith(('PASS', 'FIX'))

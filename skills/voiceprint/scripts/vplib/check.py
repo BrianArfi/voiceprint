@@ -14,6 +14,7 @@ from . import cli, measure, score, store
 PROTECTED = re.compile(r'```.*?(?:```|\Z)|`[^`\n]*`|(?:https?://|www\.)\S+|<[^>\n]+>|[\w.+-]+@[\w-]+\.[\w.-]+'
                        r'|"[^"\n]*"|\u201c[^\u201d\n]*\u201d|(?m:^[ \t]*>[^\n]*)', re.S)
 RARE, COMMON = 2.0, 80.0
+SURE, SURE_FROM = 1.0, 60     # 'fail' on a habit: at most 1 in 100 of this many messages or more
 DECOR = ('\U0001F60A\U0001F642\U0001F600\U0001F603\U0001F604\U0001F601\U0001F609\U0001F389\U0001F680\u2728'
          '\U0001F64F\U0001F525\U0001F4AA\U0001F31F')
 HARMLESS = frozenset('at all well this email message finds you today and the your day weekend week great a an '
@@ -94,6 +95,13 @@ class Voice(object):
             mode, n = self.modes[topic]
             return mode == 'never', 'your rule %d' % n
         return self.n >= 30 and self.pct(key) <= RARE, 'they do it in %s' % self.of(key)
+
+    def level(self, topic, key=None):
+        """'fail' for a stated rule, or for what they do in at most 1 of 100 messages. Else 'note'."""
+        if topic in self.modes:
+            return 'fail'
+        sure = self.n >= SURE_FROM and self.pct(key or topic) <= SURE
+        return 'fail' if sure else 'note'
 
     def case(self):
         """('lower', 'capital' or None, why) for the first letter."""
@@ -176,13 +184,13 @@ def remarks(v, text, model=None):
     greet = greeting_of(mask)
     never, why = v.never('greeting')
     if greet and never:
-        add('diff', 9, greet[0], 'fail', 'delete %s: no greeting (%s)' % (quote(*greet), why))
+        add('diff', 9, greet[0], v.level('greeting'), 'delete %s: no greeting (%s)' % (quote(*greet), why))
     sign = signoff_of(mask)
     never, why = v.never('signoff')
     if sign and never:
-        add('diff', 8, sign[0], 'fail', 'delete %s: no sign-off (%s)' % (quote(*sign), why))
+        add('diff', 8, sign[0], v.level('signoff'), 'delete %s: no sign-off (%s)' % (quote(*sign), why))
     for a, b, kind, _ in filler_sentences(v, mask):
-        add('diff', 7, a, 'fail', 'delete %s: assistant %s, not theirs' % (quote(a, b), kind))
+        add('diff', 7, a, 'note', 'delete %s: assistant %s, not theirs' % (quote(a, b), kind))
     for phrase, n in v.banned:
         m = re.search(r'(?i)(?<!\w)%s(?!\w)' % re.escape(phrase), mask)
         if m:
@@ -194,7 +202,7 @@ def remarks(v, text, model=None):
     p90 = v.length.get('p90') or v.length.get('p75') or 0
     size = len(text.strip())
     if v.n >= 30 and size > max(1.5 * p90, 80):
-        add('diff', 6, 0, 'fail', 'cut to about %d characters (now %d; 9 in 10 of theirs are under %d)' % (
+        add('diff', 6, 0, 'note', 'cut to about %d characters (now %d; 9 in 10 of theirs are under %d)' % (
             max(v.length.get('p75', p90), 40), size, p90 + 1))
     usual = v.st.get('sentences', {}).get('words_median') or 0
     longest = max(sentence_spans(mask), key=lambda s: len(mask[s[0]:s[1]].split()), default=None)
@@ -209,7 +217,8 @@ def remarks(v, text, model=None):
         never, why = v.never(key)
         m = re.search(pattern, mask)
         if m and never and not (key == 'exclamation' and any('one mark' in r[4] for r in out)):
-            add('mech', 5, m.start(), 'fail', '%s (%s)' % (edit, why))
+            add('mech', 5, m.start(), v.level('exclamation' if key == 'double_exclamation' else key, key),
+                '%s (%s)' % (edit, why))
     case, why = v.case()
     start = greet[1] if greet and v.never('greeting')[0] else 0
     m = re.compile(r'[^\W\d_]+').search(mask, start)
@@ -218,13 +227,15 @@ def remarks(v, text, model=None):
         if case == 'lower' and word[0].isupper() and word != 'I' and not word.isupper() \
                 and word.lower() not in v.names and (word.lower() in v.lower_words
                                                      or word.lower() in v.fillers.get('starters', [])):
-            add('mech', 4, m.start(), 'fail', 'start "%s" with a small letter (%s)' % (word, why))
+            add('mech', 4, m.start(), v.level('capital', 'starts_capital'),
+                'start "%s" with a small letter (%s)' % (word, why))
         elif case == 'capital' and word[0].islower() and (len(word) == 1 or word[1:].islower()):
-            add('mech', 4, m.start(), 'fail', 'start "%s" with a capital (%s)' % (word, why))
+            add('mech', 4, m.start(), v.level('capital', 'starts_lower'),
+                'start "%s" with a capital (%s)' % (word, why))
     never, why = v.no_full_stop()
     end = len(mask.rstrip())
     if never and end > 1 and mask[end - 1] == '.' and mask[end - 2] != '.':
-        add('mech', 3, end - 1, 'fail', 'drop the last full stop (%s)' % why)
+        add('mech', 3, end - 1, v.level('full_stop'), 'drop the last full stop (%s)' % why)
 
     value = score.score(model, text) if model else None
     if value is not None:
@@ -419,9 +430,13 @@ def cmd_check(args, script):
                     print(line)
         else:
             print('\n'.join(new))
-        left = sum(len(r['remarks']) for r in results)
-        sys.stderr.write('fixed: %s. %d remarks left, run check on the result to see them.\n' % (
-            ', '.join(done) or 'nothing', left))
+        sys.stderr.write('fixed: %s\n' % (', '.join(done) or 'nothing'))
+        # The verdict of the result, on stderr so that stdout stays the draft.
+        if len(results) == 1:
+            sys.stderr.write(report(results[0], model, args.all, False) + '\n')
+        else:
+            sys.stderr.write('%d drafts, %d still to fix: run check on the result to see them\n' % (
+                len(results), sum(r['verdict'] == 'fix' for r in results)))
         return code
     results = [judge(v, model, t, args.max_chars) for t in texts]
     if args.json:
