@@ -118,9 +118,9 @@ def train_score(kept, contrast, stats):
     assistant = [r['text'] for r in contrast if r.get('who') == 'assistant']
     known = [(v, k) for k, v in stats['languages'].items() if k != 'unknown']
     share, top = max(known) if known else (0, '')
-    if top not in ('en', 'id', '') and share >= 30 and len(assistant) < 200:
+    if top not in ('en', 'id', '') and share >= 30 and len(assistant) < score.MIN_HISTORY:
         return None, 'no assistant examples in their main language (%s)' % top
-    return score.train([r['text'] for r in kept], [r['text'] for r in score.shipped()] + assistant)
+    return score.train([r['text'] for r in kept], assistant)
 
 
 def report(args, script, folder, kinds, kept, contrast, dropped, stats, summary, card_text):
@@ -333,6 +333,9 @@ def main(argv, doc, script):
     except Stop as e:
         print(str(e))
         return e.code
-    except (sources.SourceError, ValueError, OSError) as e:
+    except Exception as e:
+        from . import sources
+        if not isinstance(e, (sources.SourceError, ValueError, OSError)):
+            raise
         print('voiceprint: %s' % e)
         return 1

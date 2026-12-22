@@ -248,8 +248,12 @@ def long_form(msgs):
     }
 
 
-GREETING = re.compile(r'(?i)^\s*(hi|hello|hey|dear|halo|hai|good (morning|afternoon|evening)'
-                      r'|selamat (pagi|siang|sore|malam)|yth|hola|bonjour|hallo)\b')
+# The word lists for greetings, sign-offs and thanks. The habits, check and the score share them.
+HELLO_WORDS = (r'hi|hello|hey|dear|halo|hai|good (morning|afternoon|evening)|selamat (pagi|siang|sore|malam)'
+               r'|assalamu\S*|permisi|yth|hola|bonjour|hallo')
+THANKS_WORDS = r'thanks|thank you|terima kasih|makasih|trims|best regards|regards|salam'
+GREETING = re.compile(r'(?i)^\s*(' + HELLO_WORDS + r')\b')
+THANKS = re.compile(r'(?i)\b(' + THANKS_WORDS + r')\b[^\n]{0,30}$')
 SIGNOFF = re.compile(r'(?i)(^|\n)\s*(best regards|kind regards|warm regards|regards|sincerely|best|cheers'
                      r'|many thanks|hormat (saya|kami)|salam( hangat| sukses)?)\s*,?\s*(\n[^\n]{0,40})?\s*$')
 HABITS = {

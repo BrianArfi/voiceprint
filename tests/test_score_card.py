@@ -30,16 +30,15 @@ def auc(a, b):
 
 
 def test_held_out_messages_of_two_writers():
-    assistant = [r['text'] for r in score.shipped()]
     a, b = sam(200, 1), vera(200, 2)
-    model, off = score.train(a[:140], assistant)
+    model, off = score.train(a[:140])
     assert off is None
     mine = [score.score(model, t) for t in a[140:]]
     assert auc(mine, [score.score(model, t) for t in b[140:]]) > 0.9
     assert model['own_median'] >= 70 and model['assistant_median'] < 20
     assert sorted(mine)[len(mine) // 2] >= 60
-    assert score.train(a[:140], assistant)[0] == model           # deterministic
-    assert score.train(a[:59], assistant)[0] is None
+    assert score.train(a[:140])[0] == model           # deterministic
+    assert score.train(a[:59])[0] is None
 
 
 def test_card_and_brief_are_stable_small_and_private(tmp_path, sandbox_home):

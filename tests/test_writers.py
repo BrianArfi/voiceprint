@@ -61,12 +61,11 @@ def write(name, n, seed):
 
 
 def test_each_of_five_writers_is_told_apart():
-    shipped = [r['text'] for r in score.shipped()]
     assistant = [p.format(a=a, b=b) for p in ASSISTANT for a, b in zip(THINGS[:10], THINGS[10:20])]
     texts = {name: write(name, 220, i) for i, name in enumerate(WRITERS)}
     against_writers, against_assistant = [], []
     for name, own in texts.items():
-        model, off = score.train(own[:150], shipped)
+        model, off = score.train(own[:150])
         assert off is None, (name, off)
         mine = [score.score(model, t) for t in own[150:]]
         mine = [v for v in mine if v is not None]
@@ -96,14 +95,13 @@ STYLES = {
 
 
 def test_same_words_different_habits():
-    shipped = [r['text'] for r in score.shipped()]
     texts = {}
     for i, (name, style) in enumerate(STYLES.items()):
         r = random.Random(i)
         texts[name] = [style(r.choice(SAID).format(a=r.choice(THINGS), b=r.choice(THINGS))) for _ in range(220)]
     results = []
     for name, own in texts.items():
-        model, off = score.train(own[:150], shipped)
+        model, off = score.train(own[:150])
         assert off is None, (name, off)
         mine = [score.score(model, t) for t in own[150:]]
         results += [auc(mine, [score.score(model, t) for t in other[150:]])
