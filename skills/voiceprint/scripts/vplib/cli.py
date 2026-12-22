@@ -55,6 +55,9 @@ def _collect(args, me):
     return kinds, rows
 
 
+FROM_SCRIPTS = 'prompts from scripts'
+
+
 def build(args, script):
     from . import card, measure, score, sources
     cmd = args.cmd
@@ -71,6 +74,14 @@ def build(args, script):
             lines.append('  and %d more' % (len(e.senders) - 20))
         lines.append('run: ' + _command(script, cmd, args, ' --me "%s"' % e.hint))
         raise Stop('\n'.join(lines), 2)
+
+    scripted = sum(1 for r in rows if r['mine'] and r.get('auto'))
+    if args.keep_automated:
+        scripted = 0
+    else:
+        rows = [r for r in rows if not r.get('auto')]
+    for r in rows:
+        r.pop('auto', None)
 
     mine = [r for r in rows if r['mine']]
     mine_chats = {(r['channel'], r['chat']) for r in mine}
@@ -89,8 +100,11 @@ def build(args, script):
     kept, dropped = clean.clean(merged, args.keep_suspects)
     if ai:
         dropped['ai-drafted'] = ai
+    if scripted:
+        dropped[FROM_SCRIPTS] = scripted
     if not kept:
-        raise Stop('no message of yours is left after cleaning (%s)' % dict(dropped), 2)
+        raise Stop('no message of yours is left after cleaning (%s)%s' % (dict(dropped), (
+            '. --keep-automated keeps prompts from scripts' if scripted else '')), 2)
     contrast = store.merge(store.read_rows(folder, store.CONTRAST), other)[-2 * sources.LIMIT_OTHER:]
 
     store.ensure(args.name, args.home)
@@ -133,8 +147,11 @@ def report(args, script, folder, kinds, kept, contrast, dropped, stats, summary,
         return
     print('%s: %d messages of yours (%s), %d from others for contrast' % (
         args.name, len(kept), ', '.join(kinds), len(contrast)))
-    if dropped:
-        print('set aside: ' + ', '.join('%d %s' % (n, k) for k, n in dropped.most_common()))
+    rest = [(k, n) for k, n in dropped.most_common() if k != FROM_SCRIPTS]
+    if rest:
+        print('set aside: ' + ', '.join('%d %s' % (n, k) for k, n in rest))
+    if dropped.get(FROM_SCRIPTS):
+        print('%d %s set aside (--keep-automated keeps them)' % (dropped[FROM_SCRIPTS], FROM_SCRIPTS))
     print('\n%s\n' % card_text)
     if 'off' in summary:
         print('no style score: %s' % summary['off'])
@@ -282,6 +299,7 @@ def parser(doc):
         c.add_argument('--as', dest='name', default='me', help='profile name')
         c.add_argument('--exclude-scan', nargs='+', metavar='DIR', help='folders with AI drafts')
         c.add_argument('--keep-suspects', action='store_true', help='keep messages that look machine-written')
+        c.add_argument('--keep-automated', action='store_true', help='keep prompts that scripts typed')
         c.add_argument('--json', action='store_true')
         c.set_defaults(func=build)
     c = sub.add_parser('samples', parents=[base], help='real messages, varied or nearest')

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import time
 import unicodedata
 import zipfile
@@ -199,12 +200,26 @@ def _newest_first(items):
     return sorted(items, key=age)
 
 
+TEMP_DIRS = re.compile(r'^(?:/private)?(?:/tmp|/var/tmp|/var/folders)(?:/|$)|/appdata/local/temp(?:/|$)'
+                       r'|^[a-z]:/(?:windows/)?temp(?:/|$)')
+
+
+def in_temp(cwd):
+    """True when a session ran in a temporary folder, on this computer or the one that wrote it."""
+    path = cwd.replace('\\', '/').lower().rstrip('/')
+    if not path:
+        return False
+    here = tempfile.gettempdir().replace('\\', '/').lower().rstrip('/')
+    return path == here or path.startswith(here + '/') or bool(TEMP_DIRS.search(path))
+
+
 def read_claude_code(items, me):
-    out, budget = [], _Budget()
+    """Rows of real chats. Rows of sessions a script started carry 'auto', and cost no budget."""
+    out, budget, scripted = [], _Budget(), 0
     for it in _newest_first(items):
         if budget.full():
             break
-        chat = it.stem()
+        chat, found, entry, cwd = it.stem(), [], '', ''
         with it.open() as f:
             for n, raw in enumerate(f):
                 if n % 500 == 499 and time.monotonic() > budget.end:
@@ -225,6 +240,8 @@ def read_claude_code(items, me):
                 if o.get('isMeta') or o.get('isSidechain') or o.get('isCompactSummary') \
                         or o.get('promptSource') == 'system':
                     continue
+                entry = entry or str(o.get('entrypoint') or '')
+                cwd = cwd or str(o.get('cwd') or '')
                 content = (o.get('message') or {}).get('content')
                 if isinstance(content, list) and any(
                         isinstance(b, dict) and b.get('type') == 'tool_result' for b in content):
@@ -233,8 +250,18 @@ def read_claude_code(items, me):
                 if not text:
                     continue
                 mine = o['type'] == 'user'
-                budget.take(row(text, epoch(o.get('timestamp')), 'claude-code', chat,
-                                'me' if mine else 'assistant', mine), out)
+                found.append(row(text, epoch(o.get('timestamp')), 'claude-code', chat,
+                                 'me' if mine else 'assistant', mine))
+        # Apps built on Claude Code are 'sdk' too: only a session with one prompt is a script.
+        prompts = {r['text'] for r in found if r['mine']}
+        if in_temp(cwd) or (entry.startswith('sdk') and len(prompts) < 2):
+            for r in found:
+                if scripted < LIMIT_MINE:
+                    scripted += r['mine']
+                    out.append(dict(r, auto=True))
+        else:
+            for r in found:
+                budget.take(r, out)
     return out
 
 

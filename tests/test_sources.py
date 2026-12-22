@@ -1,10 +1,13 @@
 # python-ok: public skill, runs on strangers' machines with no build step; plugin directories reject binaries
+import os
 import subprocess
+import tempfile
 import zipfile
 
 import pytest
 
 import fx
+from test_cli import run
 from vplib import sources
 
 
@@ -155,3 +158,42 @@ def test_nothing_found(tmp_path):
     fx.put(tmp_path, 'a/x.bin', 'zz')
     with pytest.raises(sources.SourceError):
         sources.read_path(str(tmp_path / 'a'))
+
+
+def session(folder, name, prompts, entry='cli', cwd='/home/sam/work'):
+    rows = []
+    for i, text in enumerate(prompts):
+        head = {'sessionId': name, 'entrypoint': entry, 'cwd': cwd, 'timestamp': '2026-03-0%dT10:00:00Z' % (i + 1)}
+        rows.append(dict(head, type='user', message={'role': 'user', 'content': text}))
+        rows.append(dict(head, type='assistant', message={'role': 'assistant', 'content': [
+            {'type': 'text', 'text': 'Certainly, I have done that for you.'}]}))
+    fx.put(folder, name + '.jsonl', fx.jl(rows))
+
+
+def scripted_history(folder):
+    session(folder, 'chat', ['please fix the header ya', 'and the footer too ya'])
+    session(folder, 'one-shot', ['Summarize the attached report in five bullets.'], 'sdk-cli')
+    session(folder, 'app', ['is the menu fixed yet', 'ok ship the menu then'], 'sdk-ts')
+    session(folder, 'temp', ['Review this diff and list problems.', 'Now print JSON only.'],
+            'cli', os.path.join(tempfile.gettempdir(), 'job-1'))
+
+
+def test_claude_code_marks_script_sessions(tmp_path):
+    scripted_history(tmp_path)
+    rows = sources.read_path(str(tmp_path))[1]
+    real = sorted(r['text'] for r in rows if r['mine'] and not r.get('auto'))
+    assert real == ['and the footer too ya', 'is the menu fixed yet', 'ok ship the menu then',
+                    'please fix the header ya']
+    assert sum(1 for r in rows if r['mine'] and r.get('auto')) == 3
+    assert sources.in_temp('D:\\people\\sam\\AppData\\Local\\Temp\\x') and not sources.in_temp('/home/sam/temp-app')
+
+
+def test_quick_sets_script_prompts_aside(tmp_path):
+    scripted_history(tmp_path / 'history')
+    args = ('quick', str(tmp_path / 'history'), '--home', str(tmp_path / 'vp'))
+    out = run(*args)
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert '3 prompts from scripts set aside' in out.stdout and '4 messages of yours' in out.stdout
+    kept = run(*(args + ('--keep-automated', '--as', 'all')))
+    assert '7 messages of yours' in kept.stdout and 'from scripts' not in kept.stdout
+
