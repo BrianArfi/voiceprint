@@ -29,7 +29,7 @@ Only one sentence of it is something Nia would say. "Write like me" does not fix
 ## Install
 
 <!-- install:start -->
-```
+```text
 Claude Code        claude plugin install voiceprint --marketplace BrianArfi/voiceprint
 Codex, Cursor and 40+ agents      npx skills add BrianArfi/voiceprint
 claude.ai          download voiceprint.zip from the latest release and upload it at claude.ai/customize/skills
@@ -128,7 +128,7 @@ The score, tested on one real person who writes mostly casual Indonesian. It lea
 | Assistant text from their own history, 600 pieces | 96% | 100% |
 | AI drafts it never saw, 200 | 200 of 200 | 200 of 200 |
 
-This is one person, and the AI drafts were made for this test. Their messages are private, so you cannot repeat this table. The made-up writers you can repeat: `python -m pytest -q tests/test_writers.py`.
+This is one person, and the AI drafts were made for this test. Their messages are private, so you cannot repeat this table. With five made-up writers in the tests, none of their own new messages is flagged and 100% of the AI drafts are. You can repeat that part: `python -m pytest -q tests/test_writers.py`.
 
 ## How it works
 

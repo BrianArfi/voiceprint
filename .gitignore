@@ -7,3 +7,4 @@ voice/
 __pycache__/
 *.pyc
 .DS_Store
+docs/src/.readme-cache/
