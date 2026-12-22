@@ -7,7 +7,7 @@
 | `quick [PATH...]` | read, clean, measure, save, print the card |
 | `learn [PATH...]` | add a source to a profile, without duplicates |
 | `brief "SUBJECT" [--channel C]` | the card and the nearest real messages for one message |
-| `check [FILE...]` | hold drafts against the voice: also `--text`, `--jsonl`, `--fix`, `--diff`, `--channel`, `--max-chars N`, `--all`, `--json` |
+| `check [FILE...]` | hold drafts against the voice: also `--text`, `--jsonl` (one draft per line, plain words or `{"text": "..."}`), `--fix`, `--diff`, `--channel`, `--max-chars N`, `--all`, `--json` |
 | `card [--full] [--for TOOL] [--channel C]` | print the voice card |
 | `rules add "RULE"`, `rules list`, `rules remove N` | rules the person states; they beat the numbers, at most 20 |
 | `rules --kit`, `rules --rules-from FILE` | samples and questions to write rules from; read a list such as a style guide |

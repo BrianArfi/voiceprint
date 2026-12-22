@@ -232,5 +232,5 @@ def cmd_demo(args, script):
     print('ASSISTANT DRAFT, score %s\n%s\n' % (before['score'], draft))
     print('CHECK\n%s\n' % found)
     print('AFTER check --fix, score %s\n%s\n' % (after['score'], fixed))
-    print('Now your own: python "%s" quick' % script)
+    print('Now your own: python "%s" quick PATH   (a chat export, a mail file or a folder of your texts)' % script)
     return 0

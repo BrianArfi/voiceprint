@@ -214,7 +214,8 @@ def remarks(v, text, model=None):
     p90 = v.length.get('p90') or v.length.get('p75') or 0
     size = len(text.strip())
     if v.n >= 30 and size > max(1.5 * p90, 80):
-        add('diff', 6, 0, 'note', 'cut to about %d characters (now %d; 9 in 10 of theirs are under %d)' % (
+        huge = size > 3 * max(v.length.get('max') or 0, 2000)       # three times the longest thing they ever wrote
+        add('diff', 10 if huge else 6, 0, 'fail' if huge else 'note', 'cut to about %d characters (now %d; 9 in 10 of theirs are under %d)' % (
             max(v.length.get('p75', p90), 40), size, p90 + 1))
     usual = v.st.get('sentences', {}).get('words_median') or 0
     longest = max(sentence_spans(mask), key=lambda s: len(mask[s[0]:s[1]].split()), default=None)
@@ -367,11 +368,26 @@ def load(name, home, script, need=30):
     folder = store.profile_dir(name, home)
     profile = store.read_profile(folder)
     if not profile or 'habits' not in profile.get('stats', {}):
-        raise cli.Stop('no profile "%s". Run: python "%s" quick' % (name, script), 2)
+        raise cli.Stop(cli.no_profile(name, script), 2)
     if profile['stats']['messages'] < need:
         raise cli.Stop('only %d messages in "%s", %d needed to judge. Add more: python "%s" learn PATH' % (
             profile['stats']['messages'], name, need, script), 2)
     return folder, profile
+
+
+def one_line(line, n):
+    """A draft on its own line: plain words, a JSON string, or {"text": "..."}."""
+    try:
+        value = json.loads(line)
+    except ValueError:
+        if line.startswith('{'):
+            raise cli.Stop('line %d is not valid JSON. One draft per line: plain words, or {"text": "..."}' % n, 2)
+        return line
+    if isinstance(value, dict):
+        if not isinstance(value.get('text'), str):
+            raise cli.Stop('line %d has no "text". One draft per line: plain words, or {"text": "..."}' % n, 2)
+        return value['text']
+    return value if isinstance(value, str) else line
 
 
 def drafts(args):
@@ -385,8 +401,7 @@ def drafts(args):
     else:
         texts = [sys.stdin.buffer.read().decode('utf-8-sig')]
     if args.jsonl:
-        rows = [json.loads(line) for t in texts for line in t.splitlines() if line.strip()]
-        texts = [r if isinstance(r, str) else str(r.get('text', '')) for r in rows]
+        texts = [one_line(line.strip(), n) for t in texts for n, line in enumerate(t.splitlines(), 1) if line.strip()]
     texts = [t.replace('\r\n', '\n').strip() for t in texts]
     if not any(texts):
         raise cli.Stop('nothing to check: give a file, --text "..." or pipe the draft in', 2)

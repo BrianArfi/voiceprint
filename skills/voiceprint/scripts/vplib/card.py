@@ -78,7 +78,7 @@ def head(profile, names, rules):
                           ('em_dash', 'em-dash'), ('double_exclamation', 'two exclamation marks'),
                           ('exclamation', 'exclamation marks'), ('emoji', 'emoji'),
                           ('greeting', 'a greeting first'), ('signoff', 'a sign-off')):
-            if h[key] <= 2:
+            if h[key] <= 2 and not (key == 'double_exclamation' and h['exclamation'] <= 2):
                 never.append(text)
     for label, items in (('Always', always), ('Often', often)):
         if items:
@@ -163,7 +163,7 @@ def cmd_brief(args, script):
     folder = store.profile_dir(args.name, args.home)
     profile = store.read_profile(folder)
     if not profile or 'habits' not in profile.get('stats', {}):
-        raise cli.Stop('no profile "%s". Run: python "%s" quick' % (args.name, script), 2)
+        raise cli.Stop(cli.no_profile(args.name, script), 2)
     text = brief(profile, store.read_rows(folder, store.CORPUS), store.read_rules(folder),
                  args.subject, args.channel, args.raw)
     cli.emit(args, {'brief': text}, text)

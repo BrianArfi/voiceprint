@@ -134,6 +134,10 @@ def epoch(value):
 
 # -- who is the user --------------------------------------------------------
 
+class Typed(list):
+    """Names given with --me. A source that has none of them is a question, never a guess."""
+
+
 def pick_me(source, rows, me, hint='NAME'):
     """Set mine on rows that carry a sender name. me is a list of names or ids.
 
@@ -145,7 +149,7 @@ def pick_me(source, rows, me, hint='NAME'):
     senders = Counter(r['who'] for r in rows)
     wanted = {m.strip().lower() for m in (me or []) if m and m.strip()}
     found = {s for s in senders if s.strip().lower() in wanted}
-    if not found:
+    if not found and not (isinstance(me, Typed) and me):
         chats = {}
         for r in rows:
             chats.setdefault(r['chat'], set()).add(r['who'])

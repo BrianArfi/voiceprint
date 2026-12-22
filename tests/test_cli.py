@@ -55,6 +55,38 @@ def test_quick_asks_who_you_are(tmp_path):
     assert run('quick', str(tmp_path), '--me', 'Sam').returncode == 0
 
 
+def test_a_wrong_name_or_an_empty_file_is_never_a_success(tmp_path):
+    chat = fx.whatsapp(tmp_path)
+    store = str(tmp_path / 'store')
+    assert run('quick', str(tmp_path), '--me', 'Sam', '--home', store).returncode == 0
+    typo = run('learn', str(tmp_path), '--me', 'Samm', '--home', store)
+    assert typo.returncode == 2 and 'no sender is called "Samm"' in typo.stdout and 'Dana' in typo.stdout, chat
+    empty = fx.put(tmp_path, 'empty.txt', '')
+    none = run('learn', empty, '--home', store)
+    assert none.returncode == 2 and 'stays as it was' in none.stdout
+    listed = json.loads(run('profiles', '--json', '--home', store).stdout)
+    assert 'texts' not in json.dumps(listed)
+    again = run('learn', str(tmp_path), '--home', store)
+    assert again.returncode == 0 and 'nothing new this time' in again.stdout
+
+
+def test_the_first_command_is_asked_for_with_a_path(tmp_path):
+    r = run('brief', 'late export', '--home', str(tmp_path))
+    assert r.returncode == 2 and 'quick PATH' in r.stdout and 'ask them first' in r.stdout
+
+
+def test_check_reads_one_draft_per_line(tmp_path):
+    assert run('quick', corpus(tmp_path), '--as', 'sam').returncode == 0
+    path = fx.put(tmp_path, 'drafts.txt', 'can you check the form ya\n\n"is this live yet?"\n{"text": "is this live ya"}\n')
+    r = run('check', path, '--jsonl', '--as', 'sam', '--json')
+    assert len(json.loads(r.stdout)['drafts']) == 3, r.stdout + r.stderr
+    for bad, says in (('{"text": ', 'line 1 is not valid JSON'), ('{"body": "x"}', 'line 1 has no "text"')):
+        r = run('check', fx.put(tmp_path, 'bad.txt', bad), '--jsonl', '--as', 'sam')
+        assert r.returncode == 2 and says in r.stdout
+    huge = run('check', '--text', 'can you check the form ya ' * 400, '--as', 'sam', '--json')
+    assert json.loads(huge.stdout)['verdict'] == 'fix'
+
+
 def test_learn_profiles_samples_forget(tmp_path):
     assert run('learn', corpus(tmp_path)).returncode == 2
     assert run('quick', corpus(tmp_path), '--as', 'sam').returncode == 0
@@ -89,6 +121,11 @@ def test_rare_words_are_not_tics_and_phrases_do_not_overlap():
     phrases = [p['text'] for p in found['phrases']]
     assert not [(a, b) for a in phrases for b in phrases if a != b and ' %s ' % a in ' %s ' % b]
     assert any('is this live yet' in p for p in phrases)
+
+
+def test_one_shared_word_is_not_a_language():
+    assert measure.languages(['les', 'les jam 7', 'mau ikut ga']) == {'id': 1, 'unknown': 2}
+    assert measure.languages(['le train est en retard', 'les amis', '\u043f\u0440\u0438\u0432\u0435\u0442'])['fr'] == 2
 
 
 def test_shape_and_long_form():
