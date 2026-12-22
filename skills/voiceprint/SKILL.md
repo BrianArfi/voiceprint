@@ -5,6 +5,8 @@ description: Measure how a person actually writes from their own sent messages, 
 
 # voiceprint
 
+`SKILL_DIR` is the folder that holds this SKILL.md.
+
 Most "write in my voice" instructions are written from memory, and memory is wrong. Ask
 anyone how they write and they describe how they think they write: full sentences, polite,
 organised. Then you read 1,500 of their actual messages and the median is 61 characters,
@@ -35,19 +37,19 @@ Pull the person's own sent messages. Five sources:
 ```bash
 # Live Slack, needs a user token (xoxp-), not a bot token
 export SLACK_USER_TOKEN=xoxp-...
-python3 scripts/voiceprint.py ingest --source slack --out corpus.json
+python3 SKILL_DIR/scripts/voiceprint.py ingest --source slack --out corpus.json
 
 # An unzipped Slack workspace export
-python3 scripts/voiceprint.py ingest --source slack-export --path ./export \
+python3 SKILL_DIR/scripts/voiceprint.py ingest --source slack-export --path ./export \
     --me-name "sam" --out corpus.json
 
 # A WhatsApp chat export (.txt), or a directory of them
-python3 scripts/voiceprint.py ingest --source whatsapp --path ./chats \
+python3 SKILL_DIR/scripts/voiceprint.py ingest --source whatsapp --path ./chats \
     --me-name "Sam" --out corpus.json
 
 # Anything else you can dump
-python3 scripts/voiceprint.py ingest --source jsonl --path sent.jsonl --out corpus.json
-python3 scripts/voiceprint.py ingest --source text --path sent.txt --out corpus.json
+python3 SKILL_DIR/scripts/voiceprint.py ingest --source jsonl --path sent.jsonl --out corpus.json
+python3 SKILL_DIR/scripts/voiceprint.py ingest --source text --path sent.txt --out corpus.json
 ```
 
 **Filter out the messages an AI wrote for them.** This is the step everyone skips, and
@@ -56,7 +58,7 @@ own output and conclude the person writes like an assistant. Drafts almost alway
 exist as text in the repo or folder they were drafted in, so point at it:
 
 ```bash
-python3 scripts/voiceprint.py ingest --source slack --exclude-scan ./journal ./docs \
+python3 SKILL_DIR/scripts/voiceprint.py ingest --source slack --exclude-scan ./journal ./docs \
     --out corpus.json
 ```
 
@@ -66,7 +68,7 @@ type it, and it is dropped before anything is measured.
 ### 2. Analyze
 
 ```bash
-python3 scripts/voiceprint.py analyze corpus.json --out profile.json
+python3 SKILL_DIR/scripts/voiceprint.py analyze corpus.json --out profile.json
 ```
 
 Produces length distribution, seventeen structural habits as a percentage of messages,
@@ -80,7 +82,7 @@ than the older half, that is usually AI-drafted messages the scan missed, and it
 ### 3. Render
 
 ```bash
-python3 scripts/voiceprint.py render profile.json --out-dir ./voice --name "Sam"
+python3 SKILL_DIR/scripts/voiceprint.py render profile.json --out-dir ./voice --name "Sam"
 ```
 
 Writes `voice/voice.md` and `voice/voice_prompt.txt`.
@@ -97,7 +99,7 @@ Never hand-edit the numbers. The next render overwrites them.
 ### 4. Check
 
 ```bash
-python3 scripts/voiceprint.py check --profile profile.json --file draft.md
+python3 SKILL_DIR/scripts/voiceprint.py check --profile profile.json --file draft.md
 ```
 
 Exit 1 with a numbered failure list, exit 0 on pass. Three kinds of failure:

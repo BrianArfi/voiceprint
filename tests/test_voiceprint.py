@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# python-ok: public skill, runs on strangers' machines with no build step; plugin directories reject binaries
 """Regression tests for voiceprint. No network, no fixtures on disk beyond a tmpdir."""
 import json
 import os
@@ -24,7 +25,7 @@ def check(label, condition, detail=''):
 
 def run(*args):
     return subprocess.run([sys.executable, SCRIPT] + list(args),
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding='utf-8')
 
 
 def build_corpus_file(path):
@@ -185,6 +186,11 @@ def main():
         return 1
     print('all voiceprint tests passed')
     return 0
+
+
+def test_v1_behaviour():
+    del FAILURES[:]
+    assert main() == 0, FAILURES
 
 
 if __name__ == '__main__':

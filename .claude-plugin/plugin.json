@@ -1,0 +1,19 @@
+{
+  "name": "voiceprint",
+  "version": "2.0.0",
+  "description": "Measure how a person really writes from messages they already sent, give an agent a small voice card, and check every draft against it.",
+  "author": {
+    "name": "Brian Arfi",
+    "url": "https://brianarfi.com"
+  },
+  "homepage": "https://brianarfi.com/skills/voiceprint",
+  "repository": "https://github.com/BrianArfi/voiceprint",
+  "license": "Apache-2.0",
+  "keywords": [
+    "writing",
+    "voice",
+    "tone",
+    "style",
+    "drafts"
+  ]
+}

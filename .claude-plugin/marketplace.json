@@ -1,0 +1,17 @@
+{
+  "name": "voiceprint",
+  "owner": {
+    "name": "Brian Arfi",
+    "url": "https://brianarfi.com"
+  },
+  "metadata": {
+    "description": "Measure how a person really writes from messages they already sent, give an agent a small voice card, and check every draft against it."
+  },
+  "plugins": [
+    {
+      "name": "voiceprint",
+      "source": "./",
+      "description": "Measure how a person really writes from messages they already sent, give an agent a small voice card, and check every draft against it."
+    }
+  ]
+}

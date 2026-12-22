@@ -148,7 +148,7 @@ The `corpus.json`, `profile.json` and `voice/` outputs are gitignored.
 
 ## Using it as an agent skill
 
-[`SKILL.md`](SKILL.md) carries the full instructions in the format Claude Code and similar harnesses read. Copy the whole directory into your skills folder:
+[`SKILL.md`](skills/voiceprint/SKILL.md) carries the full instructions in the format Claude Code and similar harnesses read. Copy the whole directory into your skills folder:
 
 ```bash
 cp -r voiceprint ~/.claude/skills/
@@ -179,7 +179,7 @@ The corpus is your private messages. It stays on your machine and is never sent 
 
 - [How it works](docs/how-it-works.md): the pipeline, the four commands, and what it measures.
 - [Reference](docs/reference.md): every source, every flag, and exactly what `check` fails on.
-- [SKILL.md](SKILL.md): the instructions for Claude Code and similar agent harnesses.
+- [SKILL.md](skills/voiceprint/SKILL.md): the instructions for Claude Code and similar agent harnesses.
 - [CHANGELOG.md](CHANGELOG.md): the version history.
 - The README images are rendered from [`docs/src/`](docs/src): `python docs/src/render.py` for the illustrations, `python docs/src/demo.py` for the real terminal recordings.
 

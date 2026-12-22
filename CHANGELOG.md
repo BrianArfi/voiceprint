@@ -7,8 +7,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 `python3 scripts/voiceprint.py --changelog` lists the versions below;
 `--changelog full` prints this file.
 
-## [Unreleased]
-<!-- source: branch feat/changelog, this change set. -->
+## [2.0.0] - not released
+
+### Changed
+- The skill moved to `skills/voiceprint/`. `scripts/voiceprint.py` still works and forwards to it.
+- `ingest`, `analyze`, `render` and `check --profile` keep their flags.
+
+### Added
 
 ### Added
 - `--version` prints the version, and `--changelog` prints this changelog (a list of versions, or `full` for the whole file).
